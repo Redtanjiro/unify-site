@@ -73,7 +73,12 @@
 <main>
 <section class="hero" id="hero">
   <!-- src is set in main.js: jaipur.mp4 (1600px) on wide screens, jaipur-m.mp4 (720px) on phones -->
-  <video id="vidA" muted playsinline loop preload="auto" poster="assets/video/jaipur-poster.jpg" data-clip="jaipur"></video>
+  <video id="vidA" class="slide" muted playsinline loop preload="auto" poster="assets/video/jaipur-poster.jpg" data-clip="jaipur" data-label="Royal &amp; Heritage"></video>
+  <!-- Slides 2 and 3 are placeholders until footage arrives. To add one, replace the div with:
+       <video class="slide" muted playsinline loop preload="none" poster="assets/video/hero-coast-poster.jpg" data-src="hero-coast" data-label="Sand &amp; Still Waters"></video>
+       main.js loads hero-coast.mp4 (or hero-coast-m.mp4 on phones) when the slide first shows. Same for hero-ghats. -->
+  <div class="slide ph" data-label="Sand &amp; Still Waters"><span class="tag">Sand &amp; Still Waters · film to come</span></div>
+  <div class="slide ph" data-label="Mountains &amp; Sacred Ghats"><span class="tag">Mountains &amp; Sacred Ghats · film to come</span></div>
   <h1 class="hw hw-l">Unify</h1>
   <p class="hw hw-r">Events &amp; Experiences</p>
 </section>

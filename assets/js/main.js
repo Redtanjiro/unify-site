@@ -30,6 +30,22 @@ function playClip(i){
 vids[0].classList.add('on');
 vids[0].addEventListener('error', () => { $('hero').style.background = '#1d1411 url(assets/video/jaipur-poster.jpg) center/cover'; });
 
+/* ── Hero slideshow: one slide per destination category, crossfading (opacity only) every 7 s.
+   Slide 1 is the film the invitation card hands off to. Reduced motion shows slide 1 only. ── */
+const slides = [...document.querySelectorAll('#hero .slide')]; let si = 0, slideT = null;
+const playV = v => { const p = v.play(); if (p && p.catch) p.catch(()=>{}); };
+function showSlide(i){
+  const prev = slides[si], next = slides[i]; if (prev === next) return; si = i;
+  if (next.tagName === 'VIDEO'){ if (!next.getAttribute('src') && next.dataset.src) next.src = `assets/video/${next.dataset.src}${small ? '-m' : ''}.mp4`; playV(next); }
+  next.classList.add('on'); prev.classList.remove('on');
+  if (prev.tagName === 'VIDEO') setTimeout(() => { if (!prev.classList.contains('on')) prev.pause(); }, 1700);
+}
+function runSlides(on){
+  if (on && (slideT || reduce || slides.length < 2)) return;
+  clearInterval(slideT); slideT = on ? setInterval(() => showSlide((si + 1) % slides.length), 7000) : null;
+}
+const heroPlay = on => { const v = slides[si]; if (v.tagName === 'VIDEO') { if (on) { if (v.paused) playV(v); } else if (!v.paused) v.pause(); } runSlides(on); };
+
 /* ── Invitation sequence ── */
 let opening = false;
 function enter(){
@@ -97,6 +113,7 @@ function resetIntro(){
   intro.getAnimations({subtree:true}).forEach(a => { if (!(window.CSSAnimation && a instanceof CSSAnimation)) a.cancel(); });
   intro.className = 'intro'; intro.removeAttribute('style'); card.removeAttribute('style'); $('flap').removeAttribute('style');
   opening = false; document.documentElement.style.overflow = 'hidden';
+  runSlides(false); showSlide(0);
   document.body.classList.remove('entered');
   location.hash = '#home'; scrollTo(0,0);
   autoT = setTimeout(open, 9000);
@@ -122,7 +139,7 @@ function onScroll(){
   // the white card rises inside the pocket as the pocket comes up
   const q = page === 'home' ? Math.min(1, Math.max(0, scrollY / h)) : 1;
   invite.style.setProperty('--lift', ((1 - q) * 160).toFixed(1) + 'px');
-  if (page === 'home'){ const v = vids[cur]; if (scrollY > h * 1.3) { if (!v.paused) v.pause(); } else if (v.paused && document.body.classList.contains('entered')) { const pp = v.play(); if (pp && pp.catch) pp.catch(()=>{}); } }
+  if (page === 'home') heroPlay(scrollY <= h * 1.3 && document.body.classList.contains('entered'));   // pause once the pocket covers the film
   fab.classList.toggle('on', document.body.classList.contains('entered') && page !== 'enquire' && (page !== 'home' || scrollY > h * .55));
 }
 addEventListener('scroll', onScroll, {passive:true});
@@ -139,7 +156,7 @@ function route(){
   closeMenu(false); closePanel(false); closeLb(false);
   scrollTo({top:0, behavior:'instant'}); onScroll();   // resets --lift before any section is measured
   if (anchors[h]) { const el = $(h); if (el) scrollTo({top: el.getBoundingClientRect().top + scrollY - nav.offsetHeight - 16, behavior:'instant'}); }   // reading the rect forces layout of the newly shown page
-  if (page==='home'){ const v=vids[cur]; const p=v.play(); if(p&&p.catch)p.catch(()=>{}); } else vids.forEach(v=>v.pause());
+  if (page !== 'home'){ slides.forEach(v => { if (v.tagName === 'VIDEO') v.pause(); }); runSlides(false); }
   onScroll();
 }
 

@@ -114,8 +114,11 @@ body.menu-open{overflow:hidden}
 
 /* ───────── Hero film (fixed; the envelope pocket slides over it) ───────── */
 .hero{position:fixed;inset:0;height:100vh;height:100svh;z-index:0;overflow:hidden;background:#1d1411 center/cover;color:var(--ivory)}
-.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.6s ease}
-.hero video.on{opacity:1}
+.hero .slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.6s ease}
+.hero .slide.on{opacity:1}
+/* placeholder slide: a dark plate with its category as a small tag */
+.hero .slide.ph{background:#2a1a17;display:grid;place-items:center}
+.hero .slide.ph .tag{position:relative;z-index:4;background:rgba(250,245,234,.08);border:1px solid rgba(201,154,74,.5);color:var(--ivory);padding:12px 18px;font-size:10px;letter-spacing:.24em;text-transform:uppercase}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(20,8,10,.42),rgba(20,8,10,.06) 28%,rgba(20,8,10,.1) 62%,rgba(20,8,10,.55))}
 /* wordmark: starts under the header and drifts down to the two bottom corners */
 .hw{position:absolute;z-index:3;bottom:calc(40px + env(safe-area-inset-bottom,0px));margin:0;
