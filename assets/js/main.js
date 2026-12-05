@@ -111,9 +111,9 @@ let autoT;
 document.documentElement.style.overflow = 'hidden'; autoT = setTimeout(open, 9000);
 
 /* ── Header: clear over the film, solid on paper ── */
-const views = ['home','about','services','destinations','process','work','gallery','investment','enquire','terms'];
+const views = ['home','about','services','destinations','process','work','gallery','investment','enquire','faq','terms'];
 const moved = {experiences:'services', portfolio:'work'};   // old prototype links
-const anchors = {quiz:'destinations', standard:'services', meaning:'services', serve:'about', form:'enquire'};   // section → its page
+const anchors = {quiz:'destinations', standard:'services', meaning:'services', occasions:'services', serve:'about', form:'enquire'};   // section → its page
 let page = 'home';
 const invite = $('invite'), fab = $('enqFab');
 function onScroll(){
@@ -208,6 +208,12 @@ const photos = G.map((g, i) => [g, i]).filter(([g]) => g[1] !== 'Films').slice(0
 const homeSet = [...photos.slice(0,3), films[0], ...photos.slice(3,6), films[1], ...photos.slice(6), films[2]];
 $('homeGallery').innerHTML = homeSet.map(([g, i]) => tileHTML(g, i)).join('');
 $('galleryGrid').innerHTML = G.map(tileHTML).join('');
+/* Strips: arrows scroll the strip that follows them by most of its width; swipe and trackpad scroll natively */
+document.querySelectorAll('.strip-nav').forEach(n => {
+  const s = n.closest('section').querySelector('.strip');
+  n.querySelector('.prev').addEventListener('click', () => s.scrollBy({left: -s.clientWidth * .8, behavior: reduce ? 'auto' : 'smooth'}));
+  n.querySelector('.next').addEventListener('click', () => s.scrollBy({left: s.clientWidth * .8, behavior: reduce ? 'auto' : 'smooth'}));
+});
 document.querySelectorAll('.gfilter button').forEach(b => b.addEventListener('click', () => {
   document.querySelectorAll('.gfilter button').forEach(x => x.setAttribute('aria-pressed', x === b));
   const k = b.dataset.k;

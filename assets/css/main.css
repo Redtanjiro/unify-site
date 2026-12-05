@@ -575,6 +575,68 @@ form.enq.quick{grid-template-columns:1fr;gap:22px;margin-top:10px}
   .lb-stage{height:calc(100svh - 220px)}
 }
 
+/* ───────── v12 components ───────── */
+.h3{font-size:clamp(24px,2.4vw,32px);font-weight:300;line-height:1.25}
+a.inl{border-bottom:1px solid var(--marigold)}
+.lede-prose{display:grid;gap:1.1em}
+.lede-prose p{font-size:clamp(17px,1.4vw,19px);line-height:1.85;margin:0;max-width:60ch}
+.lede-prose .link{justify-self:start;margin-top:10px}
+.sec-head .lede{font-size:clamp(17px,1.4vw,19px);line-height:1.85;color:var(--fg)}
+/* photo pair under About */
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-block:clamp(56px,7vw,96px)}
+.pair figure{margin:0;display:grid;gap:14px}
+.pair .plate{aspect-ratio:4/3}
+.pair figcaption{font-family:var(--display);font-style:italic;font-weight:300;font-size:clamp(18px,1.6vw,21px);color:var(--head)}
+.values.two{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 32px}
+/* Unify Standard */
+.std .cols2{align-items:center}
+.std-team{margin-top:clamp(56px,7vw,96px)}
+.std-body{display:grid;gap:22px}
+.std-body > p{max-width:60ch}
+.nums{list-style:none;margin:0;padding:0;counter-reset:n;border-top:1px solid var(--line)}
+.nums li{counter-increment:n;display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.nums li::before{content:counter(n,decimal-leading-zero);font-size:11px;letter-spacing:.22em;color:var(--marigold);padding-top:.35em}
+/* what we do */
+.whatwedo p{color:var(--muted);font-size:15px;max-width:40ch}
+.whatwedo a{align-content:start}
+/* three destination categories: picture + name, "See more" fades in on hover */
+.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:56px}
+.cats a{display:grid;gap:14px;align-content:start}
+.cats .plate{display:block;aspect-ratio:4/5;transition:opacity .3s}
+.cats a:hover .plate{opacity:.85}
+.cats h3{font-size:clamp(22px,2vw,28px);font-weight:300}
+.cats .see{justify-self:start;opacity:0;transform:translateY(4px);transition:opacity .3s,transform .3s var(--ease)}
+.cats a:hover .see,.cats a:focus-visible .see{opacity:1;transform:none}
+@media (hover:none){.cats .see{opacity:1;transform:none}}
+.own-place{margin-top:clamp(48px,6vw,80px);border-top:1px solid var(--line);padding-top:32px;align-items:baseline}
+/* horizontal scroll strips (home gallery, testimonials) */
+.strip{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:48px;padding-bottom:14px;scrollbar-width:thin;scrollbar-color:var(--line) transparent;overscroll-behavior-x:contain}
+.strip > *{scroll-snap-align:start;flex:none}
+.strip.gal .tile{height:clamp(240px,28vw,380px);width:auto;margin:0}
+.strip.gal .tile.wide{aspect-ratio:4/3}.strip.gal .tile.tall{aspect-ratio:3/4}.strip.gal .tile.sq{aspect-ratio:1}
+.strip-nav{display:flex;gap:8px}
+.strip-nav button{width:46px;aspect-ratio:1;background:none;border:1px solid var(--line);color:var(--head);font-size:18px;cursor:pointer;transition:border-color .2s}
+.strip-nav button:hover{border-color:var(--head)}
+.quotes-strip figure{margin:0;width:min(400px,78vw);border-top:1px solid var(--line);padding-top:24px;display:grid;gap:18px;align-content:start}
+.quotes-strip blockquote{margin:0;font-family:var(--display);font-weight:300;font-style:italic;color:var(--head);font-size:22px;line-height:1.5}
+.quotes-strip blockquote::before{content:"“";display:block;font-style:normal;color:var(--marigold);font-size:1.6em;line-height:.8}
+.faq.wide{max-width:900px}
+.faq details p .link{display:inline-flex;margin-top:12px}
+footer .f-brand p{font-size:17px;line-height:1.6;max-width:42ch}
+@media (max-width:860px){
+  .cats{grid-template-columns:1fr 1fr}
+  .cats a:last-child{grid-column:1/-1}
+  .cats a:last-child .plate{aspect-ratio:3/2}
+}
+@media (max-width:640px){
+  .pair,.values.two,.cats{grid-template-columns:1fr}
+  .cats .plate,.cats a:last-child .plate{aspect-ratio:4/3}
+  .strip-nav{display:none}
+  .strip{gap:10px;margin-top:32px}
+  .strip.gal .tile{height:260px}
+  .nums li{grid-template-columns:40px minmax(0,1fr)}
+}
+
 @media (prefers-reduced-motion:reduce){
   *{transition-duration:.01s!important;animation:none!important}
 }
