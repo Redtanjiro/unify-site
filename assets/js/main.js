@@ -346,12 +346,12 @@ function rankQuiz(a){
           + (inSeason ? 2 : -2);
     if (SMALL.includes(name)) s += (a.guests === 's' || a.guests === 'm') ? 1 : -1;
     else if (ROYAL.includes(name) && (a.guests === 'l' || a.guests === 'xl')) s += 1;
-    return {name, pct: Math.max(0, Math.round(s / MAX * 100)), inSeason};
-  }).sort((x, y) => y.pct - x.pct);
+    return {name, pct: Math.max(8, Math.round(s / MAX * 100)), inSeason};   // 8% floor: no "0% match"
+  }).sort((x, y) => (y.inSeason - x.inSeason) || (y.pct - x.pct));   // in-season places always come first
 }
 const GUESTS = {s:'Up to 100', m:'100 to 250', l:'250 to 400', xl:'More than 400'};
 let quiz = null;
-const row = (d, top) => `<li><strong>${d.name}</strong><span>${DEST[d.name].line} · ${DEST[d.name].season}</span><em>${d.pct}% match</em>${top || !d.inSeason ? `<span class="tagline">${top ? 'Your closest match' : ''}${top && !d.inSeason ? ' · ' : ''}${!d.inSeason ? 'Best enjoyed in another season' : ''}</span>` : ''}</li>`;
+const row = (d, top) => `<li><strong>${d.name}</strong><span>${DEST[d.name].line} · ${DEST[d.name].season}</span><em>${d.pct < 25 ? 'A distant match' : `${d.pct}% match`}</em>${top || !d.inSeason ? `<span class="tagline">${top ? 'Your closest match' : ''}${top && !d.inSeason ? ' · ' : ''}${!d.inSeason ? 'Best enjoyed in another season' : ''}</span>` : ''}</li>`;
 $('quizForm').addEventListener('submit', e => {
   e.preventDefault();
   const fd = new FormData(e.target), a = Object.fromEntries(['guests','month','setting','feel','roots','remember'].map(k => [k, fd.get(k)])), out = $('quizOut');
@@ -362,12 +362,12 @@ $('quizForm').addEventListener('submit', e => {
     <div class="gated${quiz.email ? ' open' : ''}" id="gated"><ol aria-hidden="${quiz.email ? 'false' : 'true'}">${r.slice(1).map(d => row(d)).join('')}</ol>
       <div class="gate" id="gate"><label>Share your email to see every destination we’ve matched for you<input type="email" id="gateEmail" autocomplete="email" placeholder="you@example.com"></label><button type="button" class="link" id="gateBtn">Show all my destinations <span class="ar">→</span></button><p class="note" id="gateNote" role="status">${quiz.email ? 'Thank you. Your planner will be in touch with a shortlist chosen for you.' : ''}</p></div>
     </div>
-    <p class="muted small">Your planner will follow with a shortlist of venues, chosen just for you.</p>
+    <p class="muted small" id="quizPromise"${quiz.email ? ' hidden' : ''}>Your planner will follow with a shortlist of venues, chosen just for you.</p>
     <a class="link" href="#enquire" id="quizToForm">Begin your enquiry <span class="ar">→</span></a>`;
   $('gateBtn').addEventListener('click', unlock);
   $('gateEmail').addEventListener('keydown', ev => { if (ev.key === 'Enter') { ev.preventDefault(); unlock(); } });
   $('quizToForm').addEventListener('click', () => {   // carry the matched categories, guest count and email into the enquiry form
-    const picks = (quiz.email ? quiz.r.filter(d => d.inSeason).slice(0, 3) : [quiz.r[0]]).map(d => CAT(d.name));
+    const picks = (quiz.email ? quiz.r.slice(0, 3) : [quiz.r[0]]).map(d => CAT(d.name));   // the categories of the results as shown
     document.querySelectorAll('#f-dests input').forEach(i => { i.checked = picks.includes(i.value); });
     $('f-guests').value = GUESTS[quiz.a.guests];
     if (quiz.email) $('f-email').value = quiz.email;
@@ -379,6 +379,7 @@ function unlock(){
   quiz.email = em;   // prototype: the email is not stored or sent anywhere
   const g = $('gated'); g.classList.add('open'); g.querySelector('ol').setAttribute('aria-hidden', 'false');
   $('gateNote').textContent = 'Thank you. Your planner will be in touch with a shortlist chosen for you.';
+  $('quizPromise').hidden = true;   // one thank-you line, not two
 }
 
 $('enqForm').addEventListener('submit', e=>{

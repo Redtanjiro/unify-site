@@ -61,7 +61,7 @@ The envelope arrives; the visitor breaks the seal (or clicks, presses Enter or S
 - `route()` is called once at the **end** of `main.js`, after the panel and gallery code, because it calls `closePanel()` and `closeLb()`. Keep it last.
 
 ### Cache-busting
-CSS and JS are linked as `main.css?v=12` and `main.js?v=12`. **Bump both on every push that changes either.**
+CSS and JS are linked as `main.css?v=13` and `main.js?v=13`. **Bump both on every push that changes either.**
 
 ---
 
@@ -93,7 +93,7 @@ Tokens in `:root` in `main.css`. Use them; add no new colours or fonts.
 
 ### Home (`#v-home`), in the content doc's order
 1. **Sheet-head:** "Come home to say I do." + subline + "Enquire now →".
-2. **About:** the doc's four paragraphs (its h2 repeats the sheet-head line, as written), a US team / India team photo pair (`.pair`), then "Two countries. One team." with the live clocks (`.clocks`).
+2. **About:** the doc's paragraphs, with the h2 changed to the doc's closing line "All that's left is to come home, and celebrate." (removed from the body) so it doesn't repeat the sheet-head; an HTML comment flags it for Anuja. Then a US team / India team photo pair (`.pair`), then "Two countries. One team." with the live clocks (`.clocks`).
 3. **Our philosophy:** Certainty, Grace, Craft, Heritage (`.values.two`), "About us →".
 4. **A quarter century of celebrations** (`.stats.legacy`): 25 · 100+ · 50+ counting up. `<!-- confirm: 50+ or 63+ -->` sits by the awards figure (D6).
 5. **The Unify Standard** teaser (`.std`): the doc's paragraph, a plate, and "One team, from first call to final farewell." with the five-part numbered list (`ol.nums`). Same block on Services `#standard`.
@@ -161,7 +161,7 @@ The client's line under the lockup ("…extraordinary experiences together…", 
 | Clocks | `tick()` every 30 s via `Intl.DateTimeFormat`. It draws the hands and computes the gap, so DST is handled (10½ hours in northern winter, 9½ in summer). |
 | Strips | `.strip` is a horizontal `scroll-snap` row (home gallery, testimonials). A `.strip-nav` in the same section scrolls it by 80% of its width. Hidden on phones, where swipe does the job. |
 | Counters | `IntersectionObserver` (threshold 0.6), 1.8 s ease-out. Reduced motion shows the final number. |
-| **Quiz** | `DEST` holds the eleven places (line, best season, months). Scoring tables sit next to it so they're easy to tune with Neel: `SETTING` and `FEEL` (0–3), `ROOTS` (2, or 2 for everyone when "It doesn't matter"), `REMEMBER` (2), scale (+1 for small places at up to 250 guests and −1 above; +1 for palace cities at 250+), season (+2 in, −2 out). A homecoming also adds up to 2 where the roots match. `rankQuiz()` shows it as a % of 13 (floored at 0). Tags: "Your closest match" and "Best enjoyed in another season". The rest are blurred behind `.gate` until an email is entered (`unlock()`). The gate is a `<div>`, **not a `<form>`**: it sits inside `#quizForm` and nested forms are dropped by the parser. "Begin your enquiry →" ticks the matched places' **categories** (top in-season three once unlocked, else the top match), fills the guest count and the email. No budget band any more. |
+| **Quiz** | `DEST` holds the eleven places (line, best season, months). Scoring tables sit next to it so they're easy to tune with Neel: `SETTING` and `FEEL` (0–3), `ROOTS` (2, or 2 for everyone when "It doesn't matter"), `REMEMBER` (2), scale (+1 for small places at up to 250 guests and −1 above; +1 for palace cities at 250+), season (+2 in, −2 out). A homecoming also adds up to 2 where the roots match. `rankQuiz()` shows it as a % of 13 with an **8% floor**; anything under 25% reads "A distant match" instead of a number. **In-season places always rank first** (sorted by season, then score); out-of-season ones follow, still ordered by score. Tags: "Your closest match" and "Best enjoyed in another season". The rest are blurred behind `.gate` until an email is entered (`unlock()`). The gate is a `<div>`, **not a `<form>`**: it sits inside `#quizForm` and nested forms are dropped by the parser. "Begin your enquiry →" ticks the **categories of the results as shown** (the top three once unlocked, else the top match), fills the guest count and the email. Before the email, `#quizPromise` ("Your planner will follow…") sits under the locked list; once unlocked it hides and the gate's thank-you takes its place. No budget band any more. |
 | Forms | None of the three forms sends anything; each shows a "prototype doesn't send" note. |
 
 ---
@@ -208,7 +208,7 @@ Open now:
 
 1. 50+ or 63+ awards (D6).
 2. The client's footer line uses "extraordinary"; kept as written.
-3. The About h2 repeats the sheet-head line "Come home to say I do."
+3. The About h2 now reads "All that's left is to come home, and celebrate." instead of repeating "Come home to say I do." (confirm with Anuja). Header underline on the Meaning page still points at Services (optional fix: drop `meaning` from `navPage`).
 4. No Muslim ritual on the Meaning page (D10).
 5. Quiz scoring weights (§5).
 6. The rebuilt Services copy and the three new Includes items (§4).
