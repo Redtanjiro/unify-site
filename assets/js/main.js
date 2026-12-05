@@ -111,9 +111,9 @@ let autoT;
 document.documentElement.style.overflow = 'hidden'; autoT = setTimeout(open, 9000);
 
 /* ── Header: clear over the film, solid on paper ── */
-const views = ['home','about','services','destinations','process','work','gallery','investment','enquire','faq','meaning','terms'];
+const views = ['home','about','services','destinations','royal','coast','ghats','quiz','process','work','gallery','investment','enquire','faq','meaning','terms'];
 const moved = {experiences:'services', portfolio:'work'};   // old prototype links
-const anchors = {quiz:'destinations', standard:'services', occasions:'services', serve:'about', form:'enquire'};   // section → its page
+const anchors = {standard:'services', occasions:'services', serve:'about', form:'enquire'};   // section → its page
 let page = 'home';
 const invite = $('invite'), fab = $('enqFab');
 function onScroll(){
@@ -132,7 +132,8 @@ function route(){
   if (moved[h]) { location.replace('#' + moved[h]); return; }
   page = views.includes(h) ? h : (anchors[h] || 'home');
   views.forEach(v=>$('v-'+v).classList.toggle('on', v===page));
-  document.querySelectorAll('nav.links a, .menu-links a').forEach(a=>{ if (a.getAttribute('href')==='#'+page) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+  const navPage = {royal:'destinations', coast:'destinations', ghats:'destinations', quiz:'destinations', meaning:'services'}[page] || page;
+  document.querySelectorAll('nav.links a, .menu-links a').forEach(a=>{ if (a.getAttribute('href')==='#'+navPage) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
   $('ctaBand').hidden = page === 'enquire';
   document.body.classList.toggle('inner', page !== 'home');
   closeMenu(false); closePanel(false); closeLb(false);
@@ -293,54 +294,74 @@ if (!reduce && 'IntersectionObserver' in window){
   counters.forEach(el => io.observe(el));
 }
 
-/* ── Destination quiz: each destination scored on setting, feel, roots, season and scale ── */
+/* ── Destination quiz: eleven places, scored on setting, feel, roots, what guests remember, scale and season ── */
+const ROYAL = ['Udaipur','Jodhpur','Jaipur','Vadodara'], COAST = ['Goa','Diu','Kerala'], HILLS = ['The Himalayas','Mussoorie'], SMALL = ['Diu','Mussoorie','The Himalayas','Rishikesh'];
+const CAT = name => ROYAL.includes(name) ? 'Royal & Heritage' : COAST.includes(name) ? 'Sand & Still Waters' : 'Mountains & Sacred Ghats';
 const DEST = {
-  Udaipur: {line:'The city of lakes and palaces',                       months:['oct','win','mar'], settings:{palace:3, heritage:1}, feel:{royal:3, intimate:1}, from:{north:2, west:2}, scale:'grand'},
-  Jaipur:  {line:'The Pink City’s palaces, forts and gardens',           months:['oct','win','mar'], settings:{palace:3, fort:2},     feel:{royal:3},              from:{north:3, west:1}, scale:'grand'},
-  Jodhpur: {line:'The Blue City, beneath a desert fort',                 months:['oct','win','mar'], settings:{fort:3, palace:1},     feel:{royal:2, intimate:1},  from:{north:2, west:1}},
-  Goa:     {line:'Sea, sand and an unhurried coastal rhythm',            months:['win'],             settings:{beach:3},              feel:{relaxed:3, intimate:1},from:{west:2, south:1},  scale:'intimate'},
-  Kerala:  {line:'Backwaters, palms and a quieter kind of luxury',       months:['sep','oct','win','mar'], settings:{backwater:3, beach:2, heritage:1}, feel:{intimate:3, relaxed:2}, from:{south:3}, scale:'intimate'},
-  Gujarat: {line:'Heritage homes, and for many families, a homecoming', months:['win'],             settings:{heritage:3, palace:2}, feel:{homecoming:3, royal:1},from:{west:3}}
+  'Udaipur':       {line:'Palaces that float on still water',            season:'October to March',                     months:['oct','win','mar']},
+  'Jodhpur':       {line:'Grandeur beneath the gaze of Mehrangarh',      season:'October to March',                     months:['oct','win','mar']},
+  'Jaipur':        {line:'Courtyards in rose and gold',                  season:'October to March',                     months:['oct','win','mar']},
+  'Vadodara':      {line:'Royal splendour with Gujarati warmth',         season:'November to February',                 months:['win']},
+  'Goa':           {line:'Golden shores and nights that linger',         season:'November to February',                 months:['win']},
+  'Diu':           {line:'A hidden coast, intimate and untouched',       season:'November to February',                 months:['win']},
+  'Kerala':        {line:'Palm-fringed lagoons and gentle time',         season:'September to March',                   months:['sep','oct','win','mar']},
+  'The Himalayas': {line:'Pheras framed by snow-capped peaks',           season:'April to June, September to November', months:['sum','sep','oct']},
+  'Mussoorie':     {line:'A celebration among the clouds',               season:'March to June, September to November', months:['mar','sum','sep','oct']},
+  'Rishikesh':     {line:'The Ganga and the foothills',                  season:'September to April',                   months:['sep','oct','win','mar']},
+  'Banaras':       {line:'Vows in the glow of the evening aarti',        season:'October to March',                     months:['oct','win','mar']}
 };
-const SEASON = {Udaipur:'October to March', Jaipur:'October to March', Jodhpur:'October to March', Goa:'November to February', Kerala:'September to March', Gujarat:'November to February'};
-const MAX = 3 + 3 + 3 + 2 + 1;
+// Points per answer. Tune these with Neel: each table lists the places that score for an answer.
+const SETTING  = {palace:{Udaipur:3, Jodhpur:3, Jaipur:3, Vadodara:3}, heritage:{Vadodara:3, Jaipur:2, Udaipur:2}, beach:{Goa:3, Diu:3}, backwater:{Kerala:3},
+                  mountain:{'The Himalayas':3, Mussoorie:3}, river:{Rishikesh:3, Banaras:3}};
+const FEEL     = {royal:{Udaipur:3, Jodhpur:3, Jaipur:3, Vadodara:3}, relaxed:{Goa:3, Diu:3, Kerala:3}, serene:{Diu:3, Kerala:3, Mussoorie:3, 'The Himalayas':3},
+                  spiritual:{Rishikesh:3, Banaras:3, 'The Himalayas':3}, home:{Vadodara:3}};
+const ROOTS    = {north:[...ROYAL.slice(0,3), 'The Himalayas', 'Mussoorie', 'Rishikesh', 'Banaras'], west:['Vadodara','Goa','Diu','Udaipur'], south:['Kerala']};
+const REMEMBER = {grandeur:ROYAL, scenery:[...COAST, ...HILLS], rituals:['Banaras','Rishikesh','Vadodara'], family:['Vadodara','Udaipur']};
+const MAX = 3 + 3 + 2 + 2 + 1 + 2;
 function rankQuiz(a){
-  return Object.entries(DEST).map(([name, d]) => {
-    const inSeason = a.month === 'any' || d.months.includes(a.month);
-    let s = (d.settings[a.setting] || 0) + (d.feel[a.feel] || 0) + (a.from === 'any' ? 2 : (d.from[a.from] || 0)) + (inSeason ? 2 : 0);
-    if ((a.guests === 's' && d.scale === 'intimate') || ((a.guests === 'l' || a.guests === 'xl') && d.scale === 'grand') || (a.guests === 'm' && !d.scale)) s += 1;
-    return {name, pct: Math.round(s / MAX * 100), inSeason};
+  return Object.keys(DEST).map(name => {
+    const d = DEST[name], inSeason = a.month === 'any' || d.months.includes(a.month);
+    const rootsMatch = a.roots === 'any' || ROOTS[a.roots].includes(name);
+    let s = (SETTING[a.setting][name] || 0)
+          + Math.min(3, (FEEL[a.feel][name] || 0) + (a.feel === 'home' && a.roots !== 'any' && rootsMatch ? 2 : 0))   // a homecoming also favours your roots
+          + (rootsMatch ? 2 : 0)
+          + (REMEMBER[a.remember].includes(name) ? 2 : 0)
+          + (inSeason ? 2 : -2);
+    if (SMALL.includes(name)) s += (a.guests === 's' || a.guests === 'm') ? 1 : -1;
+    else if (ROYAL.includes(name) && (a.guests === 'l' || a.guests === 'xl')) s += 1;
+    return {name, pct: Math.max(0, Math.round(s / MAX * 100)), inSeason};
   }).sort((x, y) => y.pct - x.pct);
 }
+const GUESTS = {s:'Up to 100', m:'100 to 250', l:'250 to 400', xl:'More than 400'};
 let quiz = null;
-const row = (d, top) => `<li><strong>${d.name}</strong><span>${DEST[d.name].line} · ${SEASON[d.name]}${d.inSeason ? '' : ' · outside your months'}</span><em>${d.pct}% match${top ? ' · closest' : ''}</em></li>`;
+const row = (d, top) => `<li><strong>${d.name}</strong><span>${DEST[d.name].line} · ${DEST[d.name].season}</span><em>${d.pct}% match</em>${top || !d.inSeason ? `<span class="tagline">${top ? 'Your closest match' : ''}${top && !d.inSeason ? ' · ' : ''}${!d.inSeason ? 'Best enjoyed in another season' : ''}</span>` : ''}</li>`;
 $('quizForm').addEventListener('submit', e => {
   e.preventDefault();
-  const fd = new FormData(e.target), a = Object.fromEntries(['guests','month','setting','feel','from','band'].map(k => [k, fd.get(k)])), out = $('quizOut');
-  if (Object.values(a).some(v => v === null)){ out.innerHTML = '<p class="note">Answer all six questions and we’ll match your destinations.</p>'; return; }
+  const fd = new FormData(e.target), a = Object.fromEntries(['guests','month','setting','feel','roots','remember'].map(k => [k, fd.get(k)])), out = $('quizOut');
+  if (Object.values(a).some(v => v === null)){ out.innerHTML = '<p class="note">Answer all six questions, and we’ll find your perfect match.</p>'; return; }
   const r = rankQuiz(a); quiz = {a, r, email: quiz && quiz.email};
-  out.innerHTML = `<span class="label">Your matches</span>
+  out.innerHTML = `<span class="label">Your destinations</span>
     <ol>${row(r[0], true)}</ol>
     <div class="gated${quiz.email ? ' open' : ''}" id="gated"><ol aria-hidden="${quiz.email ? 'false' : 'true'}">${r.slice(1).map(d => row(d)).join('')}</ol>
-      <div class="gate" id="gate"><label>Add your email to see all six matches<input type="email" id="gateEmail" autocomplete="email" placeholder="you@example.com"></label><button type="button" class="link" id="gateBtn">Show all my matches <span class="ar">→</span></button><p class="note" id="gateNote" role="status"></p></div>
+      <div class="gate" id="gate"><label>Share your email to see every destination we’ve matched for you<input type="email" id="gateEmail" autocomplete="email" placeholder="you@example.com"></label><button type="button" class="link" id="gateBtn">Show all my destinations <span class="ar">→</span></button><p class="note" id="gateNote" role="status">${quiz.email ? 'Thank you. Your planner will be in touch with a shortlist chosen for you.' : ''}</p></div>
     </div>
-    <p class="muted small">${a.band ? `With the ${a.band} collection in mind, a` : 'A'} planner follows up with a shortlist of venues.</p>
-    <a class="link" href="#enquire" id="quizToForm">Get my venue shortlist <span class="ar">→</span></a>`;
+    <p class="muted small">Your planner will follow with a shortlist of venues, chosen just for you.</p>
+    <a class="link" href="#enquire" id="quizToForm">Begin your enquiry <span class="ar">→</span></a>`;
   $('gateBtn').addEventListener('click', unlock);
   $('gateEmail').addEventListener('keydown', ev => { if (ev.key === 'Enter') { ev.preventDefault(); unlock(); } });
-  $('quizToForm').addEventListener('click', () => {   // carry the answers into the enquiry form
-    const picks = quiz.email ? quiz.r.filter(d => d.inSeason).slice(0, 3).map(d => d.name) : [quiz.r[0].name];
+  $('quizToForm').addEventListener('click', () => {   // carry the matched categories, guest count and email into the enquiry form
+    const picks = (quiz.email ? quiz.r.filter(d => d.inSeason).slice(0, 3) : [quiz.r[0]]).map(d => CAT(d.name));
     document.querySelectorAll('#f-dests input').forEach(i => { i.checked = picks.includes(i.value); });
-    const opt = [...$('f-band').options].find(o => quiz.a.band && o.text.startsWith(quiz.a.band)); if (opt) $('f-band').value = opt.value;
+    $('f-guests').value = GUESTS[quiz.a.guests];
     if (quiz.email) $('f-email').value = quiz.email;
   });
 });
 function unlock(){
   const em = $('gateEmail').value.trim();
-  if (!/.+@.+\..+/.test(em)) { $('gateNote').textContent = 'Add a valid email to see the rest.'; return; }
-  quiz.email = em;
+  if (!/.+@.+\..+/.test(em)) { $('gateNote').textContent = 'Please add a valid email to continue.'; return; }
+  quiz.email = em;   // prototype: the email is not stored or sent anywhere
   const g = $('gated'); g.classList.add('open'); g.querySelector('ol').setAttribute('aria-hidden', 'false');
-  $('gateNote').textContent = 'This prototype doesn’t store your email. On the live site a planner follows up with your shortlist.';
+  $('gateNote').textContent = 'Thank you. Your planner will be in touch with a shortlist chosen for you.';
 }
 
 $('enqForm').addEventListener('submit', e=>{

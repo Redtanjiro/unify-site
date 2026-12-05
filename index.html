@@ -664,65 +664,69 @@
 
 <!-- ═════════ QUIZ ═════════ -->
 <div class="view" id="v-quiz"><div class="wrap">
+  <section class="page-head">
+    <span class="label">Not sure where?</span>
+    <h1>Find where your story belongs</h1>
+    <p>Tell us a little about the celebration you imagine. We’ll match it with the destinations that suit it best, and your planner will follow with a shortlist of venues chosen for you.</p>
+  </section>
   <section class="band quiz-band" id="quiz" style="padding-top:0">
-    <div class="split">
-      <div class="sec-head"><span class="label">Not sure where?</span><h2 class="h2">Find your destination in six questions</h2><p class="muted">Each destination is scored on season, setting, scale, feel and family roots. Your closest match shows straight away; add your email to see the rest, and a planner follows up with a venue shortlist.</p></div>
       <form class="quiz" id="quizForm" novalidate>
-        <fieldset><legend><span class="label">01</span>How many guests will travel?</legend>
+        <fieldset><legend><span class="label">01</span>How many guests will join you?</legend>
           <div class="chips">
-            <label><input type="radio" name="guests" value="s">Up to 100</label>
+            <label><input type="radio" name="guests" value="s">An intimate gathering, up to 100</label>
             <label><input type="radio" name="guests" value="m">100 to 250</label>
             <label><input type="radio" name="guests" value="l">250 to 400</label>
             <label><input type="radio" name="guests" value="xl">More than 400</label>
           </div>
         </fieldset>
-        <fieldset><legend><span class="label">02</span>Which months suit your family?</legend>
+        <fieldset><legend><span class="label">02</span>When would you like to celebrate?</legend>
           <div class="chips">
             <label><input type="radio" name="month" value="sep">September</label>
             <label><input type="radio" name="month" value="oct">October</label>
             <label><input type="radio" name="month" value="win">November to February</label>
             <label><input type="radio" name="month" value="mar">March</label>
+            <label><input type="radio" name="month" value="sum">April to June</label>
             <label><input type="radio" name="month" value="any">We’re flexible</label>
           </div>
         </fieldset>
-        <fieldset><legend><span class="label">03</span>Palace, fort, beach or backwater?</legend>
+        <fieldset><legend><span class="label">03</span>Which setting calls to you?</legend>
           <div class="chips">
-            <label><input type="radio" name="setting" value="palace">Palace</label>
-            <label><input type="radio" name="setting" value="fort">Fort</label>
-            <label><input type="radio" name="setting" value="beach">Beach</label>
-            <label><input type="radio" name="setting" value="backwater">Backwater</label>
+            <label><input type="radio" name="setting" value="palace">A palace or fort</label>
             <label><input type="radio" name="setting" value="heritage">A heritage home</label>
+            <label><input type="radio" name="setting" value="beach">The beach</label>
+            <label><input type="radio" name="setting" value="backwater">The backwaters</label>
+            <label><input type="radio" name="setting" value="mountain">The mountains</label>
+            <label><input type="radio" name="setting" value="river">A sacred river</label>
           </div>
         </fieldset>
-        <fieldset><legend><span class="label">04</span>How should it feel?</legend>
+        <fieldset><legend><span class="label">04</span>How should the celebration feel?</legend>
           <div class="chips">
             <label><input type="radio" name="feel" value="royal">Royal and grand</label>
-            <label><input type="radio" name="feel" value="relaxed">Relaxed, by the sea</label>
-            <label><input type="radio" name="feel" value="intimate">Intimate and green</label>
-            <label><input type="radio" name="feel" value="homecoming">A homecoming</label>
+            <label><input type="radio" name="feel" value="relaxed">Relaxed and sun-kissed</label>
+            <label><input type="radio" name="feel" value="serene">Serene and intimate</label>
+            <label><input type="radio" name="feel" value="spiritual">Spiritual and soulful</label>
+            <label><input type="radio" name="feel" value="home">A homecoming</label>
           </div>
         </fieldset>
         <fieldset><legend><span class="label">05</span>Where are your family’s roots?</legend>
           <div class="chips">
-            <label><input type="radio" name="from" value="north">North India</label>
-            <label><input type="radio" name="from" value="west">West India</label>
-            <label><input type="radio" name="from" value="south">South India</label>
-            <label><input type="radio" name="from" value="any">It doesn’t matter</label>
+            <label><input type="radio" name="roots" value="north">North India</label>
+            <label><input type="radio" name="roots" value="west">West India</label>
+            <label><input type="radio" name="roots" value="south">South India</label>
+            <label><input type="radio" name="roots" value="any">It doesn’t matter</label>
           </div>
         </fieldset>
-        <fieldset><legend><span class="label">06</span>What budget band feels right?</legend>
+        <fieldset><legend><span class="label">06</span>What should your guests remember most?</legend>
           <div class="chips">
-            <label><input type="radio" name="band" value="Intimate">Intimate</label>
-            <label><input type="radio" name="band" value="Classic">Classic</label>
-            <label><input type="radio" name="band" value="Grand">Grand</label>
-            <label><input type="radio" name="band" value="Palace">Palace</label>
-            <label><input type="radio" name="band" value="">Not sure yet</label>
+            <label><input type="radio" name="remember" value="grandeur">The grandeur</label>
+            <label><input type="radio" name="remember" value="scenery">The scenery</label>
+            <label><input type="radio" name="remember" value="rituals">The rituals</label>
+            <label><input type="radio" name="remember" value="family">The warmth of family</label>
           </div>
         </fieldset>
-        <button type="submit" class="link">See my matches <span class="ar">→</span></button>
+        <button type="submit" class="link">Reveal my destinations <span class="ar">→</span></button>
         <div class="quiz-out" id="quizOut" role="status" aria-live="polite"></div>
       </form>
-    </div>
   </section>
 </div></div>
 
