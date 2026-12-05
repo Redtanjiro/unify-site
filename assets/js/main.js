@@ -111,9 +111,9 @@ let autoT;
 document.documentElement.style.overflow = 'hidden'; autoT = setTimeout(open, 9000);
 
 /* ── Header: clear over the film, solid on paper ── */
-const views = ['home','about','services','destinations','process','work','gallery','investment','enquire','faq','terms'];
+const views = ['home','about','services','destinations','process','work','gallery','investment','enquire','faq','meaning','terms'];
 const moved = {experiences:'services', portfolio:'work'};   // old prototype links
-const anchors = {quiz:'destinations', standard:'services', meaning:'services', occasions:'services', serve:'about', form:'enquire'};   // section → its page
+const anchors = {quiz:'destinations', standard:'services', occasions:'services', serve:'about', form:'enquire'};   // section → its page
 let page = 'home';
 const invite = $('invite'), fab = $('enqFab');
 function onScroll(){

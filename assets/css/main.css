@@ -622,14 +622,19 @@ a.inl{border-bottom:1px solid var(--marigold)}
 .quotes-strip blockquote::before{content:"“";display:block;font-style:normal;color:var(--marigold);font-size:1.6em;line-height:.8}
 .faq.wide{max-width:900px}
 .faq details p .link{display:inline-flex;margin-top:12px}
+.rites.six{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(40px,4vw,64px) clamp(24px,3vw,44px);margin-top:0}
+.rites.six article{border-top:0;padding-top:0}
+.rites.six .plate{aspect-ratio:4/3;margin-bottom:8px}
+.rites.six p{font-size:16px;line-height:1.8;color:var(--fg);max-width:60ch}
 footer .f-brand p{font-size:17px;line-height:1.6;max-width:42ch}
 @media (max-width:860px){
+  .rites.six{grid-template-columns:1fr 1fr}
   .cats{grid-template-columns:1fr 1fr}
   .cats a:last-child{grid-column:1/-1}
   .cats a:last-child .plate{aspect-ratio:3/2}
 }
 @media (max-width:640px){
-  .pair,.values.two,.cats{grid-template-columns:1fr}
+  .pair,.values.two,.cats,.rites.six{grid-template-columns:1fr}
   .cats .plate,.cats a:last-child .plate{aspect-ratio:4/3}
   .strip-nav{display:none}
   .strip{gap:10px;margin-top:32px}
