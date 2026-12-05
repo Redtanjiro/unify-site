@@ -632,6 +632,9 @@ a.inl{border-bottom:1px solid var(--marigold)}
 .quiz-out li .tagline{grid-column:1/-1;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--marigold)}
 #quiz .quiz{max-width:900px}
 .crumb{border-bottom:1px solid transparent;transition:border-color .25s}.crumb:hover{border-color:currentColor}
+.dest .plate .tag,.cat-plates .tag,.cats .tag{max-width:85%;line-height:1.7}
+.cat-plates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-bottom:clamp(24px,3vw,40px)}
+.cat-plates .plate{aspect-ratio:4/3}
 footer .f-brand p{font-size:17px;line-height:1.6;max-width:42ch}
 @media (max-width:860px){
   .rites.six{grid-template-columns:1fr 1fr}
@@ -641,6 +644,8 @@ footer .f-brand p{font-size:17px;line-height:1.6;max-width:42ch}
 }
 @media (max-width:640px){
   .pair,.values.two,.cats,.rites.six{grid-template-columns:1fr}
+  .cat-plates{grid-template-columns:1fr}.cat-plates .plate + .plate{display:none}
+  .dest .plate .tag,.cat-plates .tag,.cats .tag{font-size:9px;padding:9px 12px}
   .cats .plate,.cats a:last-child .plate{aspect-ratio:4/3}
   .strip-nav{display:none}
   .strip{gap:10px;margin-top:32px}

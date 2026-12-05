@@ -1,6 +1,6 @@
 # Unify — Events & Experiences · Website prototype
 
-Unify is a destination wedding company for couples abroad, starting with the US, who want to marry in India, backed by 25 years of Markcom. This is a static, single-page prototype of its website, built from the company profile (`../Unify — Company Profile 100 page template.pdf`) and the 8-page brochure (`../Unify 8 page brochure - brand fixed.pdf`). See `CLAUDE.md` for the full brief. The visit opens with an Indian wedding invitation: the visitor breaks a wax seal, the envelope flap folds back, and the card is pulled out and up in one motion until it becomes a full-screen venue film. The rest of the site is the envelope pocket sliding up over the film, with the white invitation card rising inside it.
+Unify is a destination wedding company for couples abroad, starting with the US, who want to marry in India, backed by 25 years of Markcom. This is a static, single-page prototype of its website, built from the company profile (`../Unify — Company Profile 100 page template.pdf`), the 8-page brochure (`../Unify 8 page brochure - brand fixed.pdf`) and Anuja's content document ("Unify Website Content Merged – Anuja Shah.docx", v12). See `CLAUDE.md` for the full brief. The visit opens with an Indian wedding invitation: the visitor breaks a wax seal, the envelope flap folds back, and the card is pulled out and up in one motion until it becomes a full-screen venue film. The rest of the site is the envelope pocket sliding up over the film, with the white invitation card rising inside it.
 
 No build step and no dependencies: plain HTML, CSS and JavaScript.
 
@@ -38,14 +38,15 @@ or `npx serve .`
 
 ```
 unify-site/
-├── index.html              Page markup: invitation, header, menu, hero film, envelope pocket, ten pages, footer, Enquire panel, gallery viewer
+├── index.html              Page markup: invitation, header, menu, hero slideshow, envelope pocket, sixteen pages, footer, Enquire panel, gallery viewer
 ├── assets/
 │   ├── css/main.css        All styles; design tokens at the top in :root
-│   ├── js/main.js          Invitation, hero film, scroll, routing, menu, Enquire panel, gallery + viewer, clocks, counters, quiz, forms
+│   ├── js/main.js          Invitation, hero slideshow, scroll, routing, menu, Enquire panel, gallery + strips + viewer, clocks, counters, quiz, forms
 │   ├── video/
 │   │   ├── jaipur.mp4         Hero film (Jal Mahal, Jaipur) · 1600px wide, H.264, no audio, ~2.9 MB, loops
 │   │   ├── jaipur-m.mp4       Same film at 720px (~0.4 MB), served to phones by main.js
-│   │   └── jaipur-poster.jpg  First frame; shown on the envelope card and while the film loads
+│   │   ├── jaipur-poster.jpg  First frame; shown on the envelope card and while the film loads
+│   │   └── (to come) hero-coast.mp4, hero-coast-m.mp4, hero-coast-poster.jpg, and the same three for hero-ghats
 │   └── logo/               Monogram (ink + ivory) and lockup SVGs
 ├── CLAUDE.md               Handoff brief: positioning, rules, section-by-section content
 ├── .gitignore
@@ -80,10 +81,13 @@ Timing knobs in `main.js`: `FD` (flap, 820 ms), `D` (pull, 3000 ms), and the `ss
 
 **Open the invitation again** in the footer replays it. Visitors with *reduce motion* turned on get a short fade instead.
 
-### 2. Hero film (`.hero`)
-- `position: fixed` and full screen. The Jaipur film plays muted, inline and looped. Screens 760px wide or narrower get `jaipur-m.mp4`.
+### 2. Hero slideshow (`.hero`)
+- `position: fixed` and full screen, with one slide per destination category, crossfading (opacity only) every 7 seconds.
+- Slide 1, Royal & Heritage, is the Jaipur film the invitation card hands off to. It plays muted, inline and looped. Screens 760px wide or narrower get `jaipur-m.mp4`. The content doc wants the Udaipur lake palace here; that's a footage swap.
+- Slides 2 and 3 (Sand & Still Waters, Mountains & Sacred Ghats) are labelled dark placeholders. Add footage as `assets/video/hero-coast.mp4`, `hero-coast-m.mp4` and `hero-coast-poster.jpg` (and the same for `hero-ghats`), then swap the placeholder `<div>` for the `<video>` shown in the HTML comment.
+- Reduced motion shows slide 1 only.
 - **UNIFY** and **EVENTS & EXPERIENCES** start just under the header and float down to the bottom-left and bottom-right corners (`.hw`, 3.6 s). On phones both settle at bottom left.
-- The film pauses once the pocket fully covers it, to save battery.
+- The film and the slideshow pause once the pocket fully covers them, to save battery.
 
 ### 3. Envelope pocket (`.sheet`) and invitation card (`.invite`)
 - The pocket starts one screen down and scrolls up over the film. It has a gold hairline border and the broken half of the wax seal on its top edge.
@@ -91,21 +95,34 @@ Timing knobs in `main.js`: `FD` (flap, 820 ms), `D` (pull, 3000 ms), and the `ss
 - The header is clear over the film and turns the paper colour once the pocket reaches the top.
 
 ### 4. Pages and navigation
-Hash routing, all in one file (`views` in `main.js`): `#home`, `#about`, `#services`, `#destinations`, `#process` (How we work), `#work`, `#gallery`, `#investment`, `#enquire` (team, contact and form) and `#terms` (linked from the footer). Section links open their page and scroll to the section (`anchors`): `#quiz`, `#standard`, `#meaning`, `#serve`, `#form`. The old prototype links `#experiences` and `#portfolio` redirect to `#services` and `#work`. Inner pages skip the film and open straight onto the pocket and card.
+Hash routing, all in one file (`views` in `main.js`): `#home`, `#about`, `#services`, `#destinations`, `#royal`, `#coast`, `#ghats`, `#quiz`, `#process` (How we work), `#work`, `#gallery`, `#investment`, `#enquire` (team, contact and form), `#faq`, `#meaning` and `#terms`. Section links open their page and scroll to the section (`anchors`): `#standard`, `#occasions`, `#serve`, `#form`. The old prototype links `#experiences` and `#portfolio` redirect to `#services` and `#work`. Inner pages skip the film and open straight onto the pocket and card.
 
-**Home**, in order: two teams with live New Jersey and Udaipur clocks · the 16 events and occasions · six regions · quiz teaser · legacy counters (25 · 100+ · 50+) · a 12-tile gallery · services summary · testimonials · the shared call-to-action band.
+**Home**, in the content doc's order: About (photo pair, two teams with live New Jersey and Udaipur clocks) · Our philosophy · A quarter century of celebrations (25 · 100+ · 50+) · The Unify Standard · What we do · Celebrate across India (three category cards) · quiz teaser · a gallery strip · testimonials strip · three FAQs · the shared call-to-action band.
 
-**Gallery** (`#gallery`): 24 placeholder tiles from the `G` array in `main.js`, filtered by Décor, Rituals, Families, Venues and Films. Any tile opens the fullscreen viewer (arrows, swipe, Esc). Add a 4th `src` field to an entry in `G` and the tile shows that file.
+**Destinations**: `#destinations` is an overview of three categories, each with its own page: Royal & Heritage (`#royal`: Udaipur, Jodhpur, Jaipur, Vadodara), Sand & Still Waters (`#coast`: Goa, Diu, Kerala) and Mountains & Sacred Ghats (`#ghats`: The Himalayas, Mussoorie, Rishikesh, Banaras). Each place's plate is tagged with the photo the content doc suggests.
 
-**Enquire tab**: a maroon tab on the right edge (bottom-right on phones) appears once you scroll past the film, on every page except Enquire. It opens a side panel with a short discovery-call form.
+**Gallery** (`#gallery`): 24 placeholder tiles from the `G` array in `main.js`, filtered by Décor, Rituals, Families, Venues and Films. Home shows 12 of them in a horizontal strip. Any tile opens the fullscreen viewer (arrows, swipe, Esc). Add a 4th `src` field to an entry in `G` and the tile shows that file.
+
+**Enquire tab**: a maroon tab on the right edge (bottom-right on phones) appears once you scroll past the film, on every page except Enquire. It opens a side panel with a short form.
 
 The header keeps three links (Services · Destinations · Enquire) right of the centred monogram, with **Menu** on the left. Menu opens a full-screen paper overlay listing every page; it closes with Escape, keeps focus inside while open, and returns focus to the Menu button. On phones only the monogram and Menu show.
 
-### 5. Destination quiz (`#quiz` on Destinations)
-Six questions (guests, months, setting, feel, family roots, budget band). `rankQuiz()` scores each destination out of 12 on setting, feel, roots, season and scale (`DEST` in `main.js`) and shows it as a % match. The closest match shows straight away; the rest are blurred until the visitor adds an email. **Get my venue shortlist** carries the picks, budget band and email into the enquiry form. Budget doesn't change the scoring, because there are no prices yet.
+### 5. Destination quiz (`#quiz`)
+Its own page. Six questions (guests, months, setting, feel, family roots, what guests should remember). `rankQuiz()` scores eleven places out of 13 and shows each as a % match:
+
+| | Points |
+|---|---|
+| Setting | 0–3 |
+| Feel | 0–3 (a homecoming also favours places that match your roots) |
+| Family roots | 0–2 |
+| What guests remember | 0–2 |
+| Guest count | −1 to +1 (smaller places suit up to 250 guests; palace cities suit 250+) |
+| Season | +2 in season, −2 out (tagged "Best enjoyed in another season") |
+
+The tables (`SETTING`, `FEEL`, `ROOTS`, `REMEMBER`) sit next to `DEST` in `main.js` for tuning. The closest match shows straight away; the rest are blurred until the visitor adds an email. **Begin your enquiry** carries the matched categories, guest count and email into the enquiry form.
 
 ### 6. Enquiry form
-Built around the discovery call: names, email, phone or WhatsApp, where you live, preferred call hours, destinations, date, guests, budget band, message. Front-end only: it checks the names and email and shows a thank-you line. **It does not send anything**, and neither do the Enquire panel or the quiz email gate. Connect it to a form service (Formspree, Netlify Forms, or the client's CRM) before launch.
+Names, email, phone, where you live, destination categories, date, guests, budget band, message. Front-end only: it checks the names and email and shows a thank-you line. **It does not send anything**, and neither do the Enquire panel or the quiz email gate. Connect it to a form service (Formspree, Netlify Forms, or the client's CRM) before launch.
 
 ### 7. Placeholders
 Anything the client hasn't supplied appears as a visible gold placeholder (`.draft`, e.g. `[__]`, `[$__]`, `[Founder name]`). Never replace one with an invented number, price, name, venue, logo or testimonial.
@@ -116,13 +133,13 @@ Anything the client hasn't supplied appears as a visible gold placeholder (`.dra
 
 - [x] Logo SVGs: traced from the Direction A slides in "Unify — Logo Directions.pdf". Swap in the designer's master vectors when available
 - [ ] Final venue film: swap `assets/video/jaipur.mp4`, `jaipur-m.mp4` and `jaipur-poster.jpg`, keeping the same names
-- [ ] Event, destination and team photography for every `.plate` ("photo to come"), and gallery photos and films (`G` in `main.js`)
+- [ ] Event, destination and team photography for every `.plate` ("photo to come"; the category pages' tags are a shot list), and gallery photos and films (`G` in `main.js`)
+- [ ] Hero footage: Udaipur lake palace for slide 1, and the coast and ghats slides
 - [ ] Prices: collections, destination budget ranges, sample proposal, payment schedule
-- [ ] Markcom numbers (100+ events and 50+ awards are from the brochure and unverified; events delivered, cities and guests are `[__]`), founder name, team, client and hotel logos, partners
-- [ ] Ritual descriptions under "The meaning behind the moment": cultural check
-- [ ] Destinations: brochure regions (home) vs profile cities (Destinations page, quiz, form)
+- [ ] Markcom numbers (100+ celebrations and 50+ awards are unverified, and 63+ awards has also been suggested; events delivered, cities and guests are `[__]`), founder name, team, client and hotel logos, partners
+- [ ] Ritual descriptions on "Meaning behind the moment": cultural check
 - [ ] Case studies and testimonials
-- [ ] Contact details (email, phone, WhatsApp, domain)
+- [ ] Contact details (email, phone, domain). No WhatsApp on the site, at the client's request
 - [ ] Policies: changes and cancellation, guest visas, multi-faith weddings, terms
 - [ ] Enquiry form backend
 
