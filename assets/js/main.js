@@ -212,16 +212,40 @@ $('enqQuick').addEventListener('submit', e => {
   note.textContent = `Thank you, ${name}. This prototype doesn't send enquiries yet; on the live site a planner replies to arrange your call.`;
 });
 
-/* ── Gallery: placeholder tiles until photographs arrive. [ratio, kind, caption, src?] ── */
+/* ── Gallery: [ratio, kind, caption, src?, alt?]. src is the path without extension: src.jpg (1600px) and src-m.jpg (800px).
+   Films have no src yet and stay placeholders. The home strip takes the first 9 photos and the 3 films, so order matters. ── */
 const G = [
-  ['tall','Décor','Mandap'], ['wide','Rituals','Haldi'], ['sq','Families','Milni'], ['wide','Films','Wedding film'],
-  ['sq','Venues','Lake palace'], ['tall','Rituals','Mehendi'], ['wide','Décor','Sangeet stage'], ['sq','Families','A parent’s blessing'],
-  ['tall','Venues','Fort courtyard'], ['wide','Rituals','Baraat'], ['sq','Films','Sangeet film'], ['tall','Décor','Floral entrance'],
-  ['wide','Families','Grandparents'], ['sq','Rituals','Pheras'], ['tall','Venues','Beach estate'], ['wide','Décor','Table setting'],
-  ['sq','Films','Highlights'], ['tall','Families','Cousins'], ['wide','Venues','Haveli'], ['sq','Rituals','Vidaai'],
-  ['wide','Décor','Reception lights'], ['tall','Families','First look'], ['sq','Venues','Garden lawn'], ['wide','Films','Guest arrivals']
+  ['tall','Rituals','Pheras by the sacred fire','assets/gallery/g01','The couple seated at the sacred fire during the pheras'],
+  ['wide','Décor','A canopy of roses and crystal','assets/gallery/g02','A mandap canopy of red roses and crystal strands'],
+  ['wide','Families','Under the sparklers','assets/gallery/g03','Bride and groom raise their joined hands beneath falling sparks'],
+  ['tall','Rituals','The baraat arrives','assets/gallery/g04','The groom arrives on a white horse under a ceremonial umbrella'],
+  ['wide','Venues','A garden set for the evening','assets/gallery/g05','A lawn with hanging floral strands and pink seating'],
+  ['tall','Rituals','Mehendi','assets/gallery/g06','The bride in pink and yellow, laughing at her mehendi'],
+  ['wide','Families','Petals and colour at the haldi','assets/gallery/g07','Family dancing in a shower of petals and coloured powder'],
+  ['tall','Décor','Marigold strings','assets/gallery/g08','Strings of red and white flowers hung from the ceiling'],
+  ['wide','Rituals','Vows beneath a chandelier canopy','assets/gallery/g09','The couple face each other beneath a chandelier of flowers'],
+  ['wide','Films','Wedding film'], ['sq','Films','Sangeet film'], ['wide','Films','Highlights'],
+  ['tall','Décor','A table laid in gold','assets/gallery/g13','A long dinner table with gold chairs and a runner of flowers'],
+  ['wide','Venues','A path through arches of colour','assets/gallery/g14','A pink path under arches of paper fans and flowers at dusk'],
+  ['tall','Rituals','The ring exchange','assets/gallery/g15','A couple exchanging rings in the evening garden'],
+  ['wide','Families','Family portrait','assets/gallery/g16','A family in red and gold before a marigold backdrop'],
+  ['tall','Rituals','The bride’s entrance','assets/gallery/g17','The bride descends the stairs with torch-bearers on either side'],
+  ['wide','Rituals','The baraat, in full voice','assets/gallery/g18','Guests in saafas dancing through the baraat'],
+  ['wide','Families','Sangeet night','assets/gallery/g19','Women in bright lehengas dancing under stage lights'],
+  ['wide','Families','Garba','assets/gallery/g20','Guests in chaniya cholis dancing garba on the lawn'],
+  ['wide','Venues','A ceremony lawn','assets/gallery/g21','A lilac aisle between white seating on an open lawn'],
+  ['wide','Décor','A stage in gold','assets/gallery/g22','A gold and white reception stage beneath a crown of lights'],
+  ['wide','Venues','Blue jaali by the pool','assets/gallery/g23','A blue jaali walkway leading to a poolside lawn'],
+  ['tall','Décor','A home dressed for the wedding','assets/gallery/g24','A doorway framed in marigolds and leaves at the family home']
 ];
-const tileHTML = ([ratio, kind, cap, src], i) => `<button type="button" class="tile ${ratio}${kind==='Films'?' film':''}" data-i="${i}" data-kind="${kind}" data-cap="${cap}"${src?` data-src="${src}"`:''}${kind==='Films'&&src?' data-type="video"':''} aria-label="${cap}, ${kind === 'Films' ? 'film' : 'photo'} to come. Open in viewer">${src&&kind!=='Films'?`<img src="${src}" alt="${cap}" loading="lazy">`:''}<span class="tag">${kind}<span class="tc"> · ${kind==='Films'?'film':'photo'} to come</span></span>${kind==='Films'?'<span class="play" aria-hidden="true"></span>':''}</button>`;
+const esc = t => String(t).replace(/&/g,'&amp;').replace(/"/g,'&quot;');
+const tileHTML = ([ratio, kind, cap, src, alt], i) => {
+  const film = kind === 'Films', photo = src && !film;
+  return `<button type="button" class="tile ${ratio}${film?' film':''}${photo?' has-img':''}" data-i="${i}" data-kind="${kind}" data-cap="${esc(cap)}"${photo?` data-src="${src}.jpg" data-alt="${esc(alt||cap)}"`:''}${film&&src?` data-src="${src}" data-type="video"`:''} aria-label="${esc(cap)}${photo?'':`, ${film?'film':'photo'} to come`}. Open in viewer">`
+    + (photo ? `<img src="${src}-m.jpg" srcset="${src}-m.jpg 800w, ${src}.jpg 1600w" sizes="(max-width:640px) 50vw, 25vw" alt="${esc(alt||cap)}" loading="lazy" decoding="async">`
+             : `<span class="tag">${kind}<span class="tc"> · ${film?'film':'photo'} to come</span></span>`)
+    + (film ? '<span class="play" aria-hidden="true"></span>' : '') + '</button>';
+};
 const photos = G.map((g, i) => [g, i]).filter(([g]) => g[1] !== 'Films').slice(0, 9), films = G.map((g, i) => [g, i]).filter(([g]) => g[1] === 'Films').slice(0, 3);
 const homeSet = [...photos.slice(0,3), films[0], ...photos.slice(3,6), films[1], ...photos.slice(6), films[2]];
 $('homeGallery').innerHTML = homeSet.map(([g, i]) => tileHTML(g, i)).join('');
@@ -242,7 +266,7 @@ document.querySelectorAll('.gfilter button').forEach(b => b.addEventListener('cl
 const lb = $('lb'); let lbSet = [], lbI = 0, lbFrom = null;
 function showLb(){
   const t = lbSet[lbI], kind = t.dataset.kind, src = t.dataset.src;
-  $('lbStage').innerHTML = src ? (t.dataset.type === 'video' ? `<video src="${src}" controls autoplay playsinline></video>` : `<img src="${src}" alt="${t.dataset.cap}">`)
+  $('lbStage').innerHTML = src ? (t.dataset.type === 'video' ? `<video src="${src}" controls autoplay playsinline></video>` : `<img src="${src}" alt="${t.dataset.alt || t.dataset.cap}">`)
     : `<div class="plate ${t.classList.contains('tall')?'tall':t.classList.contains('wide')?'wide':'sq'}"><span class="tag">${kind} · ${kind==='Films'?'film':'photo'} to come</span></div>`;
   $('lbCap').textContent = t.dataset.cap; $('lbCount').textContent = `${lbI + 1} / ${lbSet.length}`;
 }

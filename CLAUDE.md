@@ -61,7 +61,7 @@ The envelope arrives; the visitor breaks the seal (or clicks, presses Enter or S
 - `route()` is called once at the **end** of `main.js`, after the panel and gallery code, because it calls `closePanel()` and `closeLb()`. Keep it last.
 
 ### Cache-busting
-CSS and JS are linked as `main.css?v=14` and `main.js?v=14`. **Bump both on every push that changes either.**
+CSS and JS are linked as `main.css?v=15` and `main.js?v=15`. **Bump both on every push that changes either.**
 
 ---
 
@@ -91,6 +91,8 @@ Tokens in `:root` in `main.css`. Use them; add no new colours or fonts.
 
 ## 4. Site map (what's on each page now)
 
+**Photos (v15).** Real Markcom event photos fill these plates: the two Unify Standard plates (home, Services), the three `.cats` cards (home and `#destinations`), the six `.who-strip` plates and the behind-the-scenes plate (About), the three `.cat-plates` on each category page, Ponkhvu on `#meaning`, both plates of each Our work case study, and 21 of the 24 gallery tiles. Each is an `<img>` inside the `.plate` (which keeps its ratio) with `srcset` of `NAME-m.jpg` (800px) and `NAME.jpg` (1600px), `loading="lazy"`. Files live in `assets/img/` and `assets/gallery/`, made by `tools/prep_images.py` from the originals in `../drive-download-20261207T100922Z-1-001/` (never commit the originals). Re-run the script to redo a crop; each job is `(source, ratio, vertical focus[, horizontal focus, zoom])`. **These are event photos, not place photos: never put one under a `.dest` place name.** Two crops are zoomed to keep client-name welcome signs out of frame (`cat-coast`, `g14`); keep any future pick free of names on signs.
+
 ### Home (`#v-home`), in the content doc's order
 1. **Sheet-head:** "Come home to say I do." + subline + "Enquire now →".
 2. **About:** the doc's paragraphs, with the h2 changed to the doc's closing line "All that's left is to come home, and celebrate." (removed from the body) so it doesn't repeat the sheet-head; an HTML comment flags it for Anuja. Then "Two countries. One team." with its lede. The US/India photo pair and the live clocks were removed at Neel's request (v14).
@@ -114,7 +116,7 @@ Page head, a six-plate photo strip (`.who-strip`), founder letter, values (Certa
 - The guest journey, "Ceremonies, done right.", a teaser for **Meaning behind the moment** (→ `#meaning`), "Behind every function.", **The Unify Standard** (`#standard`: the doc's copy, then the seven checklist items under "In writing", D7), and the time-zone strip.
 
 ### Destinations (`#v-destinations`) and the three category pages
-- `#destinations` is an overview: the three category cards, "A place of your own in mind?", the quiz teaser, and the `[Partner hotel]` grid.
+- `#destinations` is an overview: the three category cards, "A place of your own in mind?", and the quiz teaser. (The `[Partner hotel]` grid was removed in v14.)
 - `#royal` Royal & Heritage (Udaipur, Jodhpur, Jaipur, Vadodara) · `#coast` Sand & Still Waters (Goa, Diu, Kerala) · `#ghats` Mountains & Sacred Ghats (The Himalayas, Mussoorie, Rishikesh, Banaras). Each: page head, three plates, one `.dest` block per place (name, italic tagline, line). Every plate's tag, and an HTML comment, carries the doc's suggested photo, so it doubles as a shot list.
 - The enquiry form's destination checkboxes are the three categories, "A place of our own" and "Not sure yet".
 
@@ -156,8 +158,8 @@ The client's line under the lockup ("…extraordinary experiences together…", 
 | `onScroll()` | Header solid state, `--lift`, pauses the film and the slideshow once it's covered, and shows `#enqFab` (`.on`) once you're past 55% of the hero, on every page except Enquire. |
 | `route()` / menu | See §2. The menu, panel and viewer all use `body.menu-open` (via `lock()`) to lock scroll and hide the Enquire tab. `trap()` is the shared focus trap; one `keydown` listener handles Esc, Tab and the viewer's arrows for whichever overlay is open. |
 | Panel | `openPanel()` / `closePanel()`, focus trap, Esc, scrim click. `#enqQuick` validates names and email only. |
-| Gallery data | `G = [[ratio, kind, caption], …]` with ratio `wide`/`tall`/`sq` and kind `Décor`/`Rituals`/`Families`/`Venues`/`Films`. `tileHTML()` already reads a 4th field, `src`: add it when photos arrive and the tile shows the image (films get `data-type="video"`). |
-| Viewer | Any `.tile` inside `[data-gallery]` opens it (one delegated click listener). Arrows, swipe, Esc, focus trap, focus returns to the tile. A tile with `data-src` shows the file instead of the placeholder. |
+| Gallery data | `G = [[ratio, kind, caption, src, alt], …]` with ratio `wide`/`tall`/`sq` and kind `Décor`/`Rituals`/`Families`/`Venues`/`Films`. `src` is the path **without extension**: the tile loads `src-m.jpg` / `src.jpg` via `srcset` and sets `data-src="src.jpg"` and `data-alt` for the viewer. Photo tiles show no tag; tiles without `src` keep the "photo to come" tag and aria-label. Films have no `src` yet (a film `src` would be a full file path and gets `data-type="video"`). The home strip takes the first 9 photos and the 3 films, so **order matters**. |
+| Viewer | Any `.tile` inside `[data-gallery]` opens it (one delegated click listener). Arrows, swipe, Esc, focus trap, focus returns to the tile. A tile with `data-src` shows the 1600px file (alt from `data-alt`) instead of the placeholder. |
 | Strips | `.strip` is a horizontal `scroll-snap` row (home gallery, testimonials). A `.strip-nav` in the same section scrolls it by 80% of its width. Hidden on phones, where swipe does the job. |
 | Counters | `IntersectionObserver` (threshold 0.6), 1.8 s ease-out. Reduced motion shows the final number. |
 | **Quiz** | `DEST` holds the eleven places (line, best season, months). Scoring tables sit next to it so they're easy to tune with Neel: `SETTING` and `FEEL` (0–3), `ROOTS` (2, or 2 for everyone when "It doesn't matter"), `REMEMBER` (2), scale (+1 for small places at up to 250 guests and −1 above; +1 for palace cities at 250+), season (+2 in, −2 out). A homecoming also adds up to 2 where the roots match. `rankQuiz()` shows it as a % of 13 with an **8% floor**; anything under 25% reads "A distant match" instead of a number. **In-season places always rank first** (sorted by season, then score); out-of-season ones follow, still ordered by score. Tags: "Your closest match" and "Best enjoyed in another season". The rest are blurred behind `.gate` until an email is entered (`unlock()`). The gate is a `<div>`, **not a `<form>`**: it sits inside `#quizForm` and nested forms are dropped by the parser. "Begin your enquiry →" ticks the **categories of the results as shown** (the top three once unlocked, else the top match), fills the guest count and the email. Before the email, `#quizPromise` ("Your planner will follow…") sits under the locked list; once unlocked it hides and the gate's thank-you takes its place. No budget band any more. |
@@ -175,7 +177,7 @@ Open now:
 3. **Ritual descriptions** on `#meaning` are the doc's; still worth a cultural check. No Muslim ritual is included (D10).
 4. **Services copy** is still the v11 profile version.
 5. **The FAQ "Where might we celebrate?"** answer names regions (Rajasthan, Gujarat, "the South") that don't map one-to-one to the eleven places. Left as written, per the brief.
-6. All photography and films (including the Udaipur hero and the two category slides), venue names, prices, team, testimonials, client and hotel logos, contact details, the founder's name.
+6. **Still no photo:** the eleven `.dest` place plates (their tags are the shot list), the founder portrait, five rituals on `#meaning` (Chooda and Toran were offered but Neel held them back; Anand Karaj, Achu Michu, Dhare Herdu have none), the three gallery films and all hero film (Udaipur slide 1, the two category slides). Gallery g06 carries the photographer's "Melrish" watermark. Also open: venue names, prices, team, testimonials, client and hotel logos, contact details, the founder's name.
 
 ---
 

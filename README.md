@@ -133,7 +133,7 @@ Anything the client hasn't supplied appears as a visible gold placeholder (`.dra
 
 - [x] Logo SVGs: traced from the Direction A slides in "Unify — Logo Directions.pdf". Swap in the designer's master vectors when available
 - [ ] Final venue film: swap `assets/video/jaipur.mp4`, `jaipur-m.mp4` and `jaipur-poster.jpg`, keeping the same names
-- [ ] Event, destination and team photography for every `.plate` ("photo to come"; the category pages' tags are a shot list), and gallery photos and films (`G` in `main.js`)
+- [ ] Place photography for the eleven `.dest` plates (their tags are the shot list), the founder portrait, five rituals and the gallery films. Event photos are in (v15, `tools/prep_images.py`).
 - [ ] Hero footage: Udaipur lake palace for slide 1, and the coast and ghats slides
 - [ ] Prices: collections, destination budget ranges, sample proposal, payment schedule
 - [ ] Markcom numbers (100+ celebrations and 50+ awards are unverified, and 63+ awards has also been suggested; events delivered, cities and guests are `[__]`), founder name, team, client and hotel logos, partners

@@ -167,6 +167,7 @@ section.band{padding-block:clamp(80px,10vw,140px)}
 .step p{color:var(--muted);font-size:15px}
 .plates{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:22px;margin-top:56px}
 .plate{position:relative;overflow:hidden;background:var(--plate) center/cover}
+.plate > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .plate .tag{position:absolute;top:0;left:0;background:var(--bg);padding:14px 18px;font-size:10px;letter-spacing:.2em;text-transform:uppercase}
 .p1{grid-column:span 7;aspect-ratio:4/3}.p2{grid-column:span 5;aspect-ratio:4/5}.p3{grid-column:span 5;aspect-ratio:4/5}.p4{grid-column:span 7;aspect-ratio:4/3}
 .cta-band{background:var(--maroon);color:var(--ivory);margin-inline:calc(-1*var(--ip))}
@@ -624,6 +625,7 @@ footer .f-brand p{font-size:17px;line-height:1.6;max-width:42ch}
   .cats a:last-child .plate{aspect-ratio:3/2}
 }
 @media (max-width:640px){
+  .values.two,.cats,.rites.six{grid-template-columns:1fr}
   .cat-plates{grid-template-columns:1fr}.cat-plates .plate + .plate{display:none}
   .dest .plate .tag,.cat-plates .tag,.cats .tag{font-size:9px;padding:9px 12px}
   .cats .plate,.cats a:last-child .plate{aspect-ratio:4/3}
