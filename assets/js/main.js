@@ -276,28 +276,6 @@ addEventListener('keydown', e => {
   else if (box === lb && e.key === 'ArrowLeft') step(-1);
 });
 
-/* ── Clocks: New Jersey and Udaipur, with the gap between them ── */
-document.querySelectorAll('.clock .ticks').forEach(g => {
-  g.innerHTML = Array.from({length:12}, (_, i) => `<line x1="50" y1="${i % 3 ? 7 : 5}" x2="50" y2="${i % 3 ? 10 : 12}" transform="rotate(${i*30} 50 50)"/>`).join('');
-});
-function tzParts(tz, d){
-  const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', {timeZone:tz, hour:'numeric', minute:'numeric', hour12:false, year:'numeric', month:'numeric', day:'numeric'}).formatToParts(d).map(x => [x.type, x.value]));
-  return {h: +p.hour % 24, m: +p.minute, utc: Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour % 24, +p.minute)};
-}
-function tick(){
-  const d = new Date(), at = {};
-  document.querySelectorAll('.clock').forEach(c => {
-    const tz = c.dataset.tz, p = tzParts(tz, d); at[tz] = p.utc;
-    c.querySelector('.hh').setAttribute('transform', `rotate(${(p.h % 12) * 30 + p.m / 2} 50 50)`);
-    c.querySelector('.mm').setAttribute('transform', `rotate(${p.m * 6} 50 50)`);
-    c.querySelector('.t').textContent = new Intl.DateTimeFormat('en-US', {timeZone:tz, hour:'numeric', minute:'2-digit'}).format(d);
-  });
-  const gap = (at['Asia/Kolkata'] - at['America/New_York']) / 3600000;
-  const gh = Math.floor(gap), gm = Math.round((gap - gh) * 60);
-  $('tzGap').textContent = gm === 0 ? `${gh} hours apart` : gm === 30 ? `${gh}½ hours apart` : `${gh} h ${gm} min apart`;
-}
-tick(); setInterval(tick, 30000);
-
 /* ── Counters: count up once, when the row comes into view ── */
 const counters = document.querySelectorAll('[data-count]');
 if (!reduce && 'IntersectionObserver' in window){

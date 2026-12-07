@@ -61,7 +61,7 @@ The envelope arrives; the visitor breaks the seal (or clicks, presses Enter or S
 - `route()` is called once at the **end** of `main.js`, after the panel and gallery code, because it calls `closePanel()` and `closeLb()`. Keep it last.
 
 ### Cache-busting
-CSS and JS are linked as `main.css?v=13` and `main.js?v=13`. **Bump both on every push that changes either.**
+CSS and JS are linked as `main.css?v=14` and `main.js?v=14`. **Bump both on every push that changes either.**
 
 ---
 
@@ -93,11 +93,11 @@ Tokens in `:root` in `main.css`. Use them; add no new colours or fonts.
 
 ### Home (`#v-home`), in the content doc's order
 1. **Sheet-head:** "Come home to say I do." + subline + "Enquire now →".
-2. **About:** the doc's paragraphs, with the h2 changed to the doc's closing line "All that's left is to come home, and celebrate." (removed from the body) so it doesn't repeat the sheet-head; an HTML comment flags it for Anuja. Then a US team / India team photo pair (`.pair`), then "Two countries. One team." with the live clocks (`.clocks`).
+2. **About:** the doc's paragraphs, with the h2 changed to the doc's closing line "All that's left is to come home, and celebrate." (removed from the body) so it doesn't repeat the sheet-head; an HTML comment flags it for Anuja. Then "Two countries. One team." with its lede. The US/India photo pair and the live clocks were removed at Neel's request (v14).
 3. **Our philosophy:** Certainty, Grace, Craft, Heritage (`.values.two`), "About us →".
 4. **A quarter century of celebrations** (`.stats.legacy`): 25 · 100+ · 50+ counting up. `<!-- confirm: 50+ or 63+ -->` sits by the awards figure (D6).
 5. **The Unify Standard** teaser (`.std`): the doc's paragraph, a plate, and "One team, from first call to final farewell." with the five-part numbered list (`ol.nums`). Same block on Services `#standard`.
-6. **What we do** (`.regions.whatwedo`): Destination weddings · Celebrations · Live & entertainment. Corporate removed at the client's request.
+6. **What we do:** removed at Neel's request (v14). Its three services still appear on the Services page.
 7. **Celebrate across India** (`.cats`): three category cards to `#royal`, `#coast`, `#ghats`; "See more →" fades in on hover and focus, always visible on touch. Then "A place of your own in mind?".
 8. **Quiz teaser** (`.quiz-teaser`) → `#quiz`.
 9. **Moments we've created** (`#homeGallery.strip.gal[data-gallery]`): 12 tiles from `G` in a horizontal scroll strip with arrow buttons (`.strip-nav`) on desktop. Tiles still open the viewer.
@@ -158,7 +158,6 @@ The client's line under the lockup ("…extraordinary experiences together…", 
 | Panel | `openPanel()` / `closePanel()`, focus trap, Esc, scrim click. `#enqQuick` validates names and email only. |
 | Gallery data | `G = [[ratio, kind, caption], …]` with ratio `wide`/`tall`/`sq` and kind `Décor`/`Rituals`/`Families`/`Venues`/`Films`. `tileHTML()` already reads a 4th field, `src`: add it when photos arrive and the tile shows the image (films get `data-type="video"`). |
 | Viewer | Any `.tile` inside `[data-gallery]` opens it (one delegated click listener). Arrows, swipe, Esc, focus trap, focus returns to the tile. A tile with `data-src` shows the file instead of the placeholder. |
-| Clocks | `tick()` every 30 s via `Intl.DateTimeFormat`. It draws the hands and computes the gap, so DST is handled (10½ hours in northern winter, 9½ in summer). |
 | Strips | `.strip` is a horizontal `scroll-snap` row (home gallery, testimonials). A `.strip-nav` in the same section scrolls it by 80% of its width. Hidden on phones, where swipe does the job. |
 | Counters | `IntersectionObserver` (threshold 0.6), 1.8 s ease-out. Reduced motion shows the final number. |
 | **Quiz** | `DEST` holds the eleven places (line, best season, months). Scoring tables sit next to it so they're easy to tune with Neel: `SETTING` and `FEEL` (0–3), `ROOTS` (2, or 2 for everyone when "It doesn't matter"), `REMEMBER` (2), scale (+1 for small places at up to 250 guests and −1 above; +1 for palace cities at 250+), season (+2 in, −2 out). A homecoming also adds up to 2 where the roots match. `rankQuiz()` shows it as a % of 13 with an **8% floor**; anything under 25% reads "A distant match" instead of a number. **In-season places always rank first** (sorted by season, then score); out-of-season ones follow, still ordered by score. Tags: "Your closest match" and "Best enjoyed in another season". The rest are blurred behind `.gate` until an email is entered (`unlock()`). The gate is a `<div>`, **not a `<form>`**: it sits inside `#quizForm` and nested forms are dropped by the parser. "Begin your enquiry →" ticks the **categories of the results as shown** (the top three once unlocked, else the top match), fills the guest count and the email. Before the email, `#quizPromise` ("Your planner will follow…") sits under the locked list; once unlocked it hides and the gate's thank-you takes its place. No budget band any more. |
@@ -172,7 +171,7 @@ The client's line under the lockup ("…extraordinary experiences together…", 
 
 Open now:
 1. **100+ celebrations and 50+ awards** are unverified, and Dipesh says 63+ awards (D6). Confirm with Markcom. (About still shows `[__]` for events delivered, cities and guests.)
-2. **Scope beyond weddings.** "What we do" now includes Celebrations and Live & entertainment, and the occasions grid includes Birthday, Anniversary and Reunion.
+2. **Scope beyond weddings.** Services now include Celebrations and Live & entertainment, and the occasions grid includes Birthday, Anniversary and Reunion.
 3. **Ritual descriptions** on `#meaning` are the doc's; still worth a cultural check. No Muslim ritual is included (D10).
 4. **Services copy** is still the v11 profile version.
 5. **The FAQ "Where might we celebrate?"** answer names regions (Rajasthan, Gujarat, "the South") that don't map one-to-one to the eleven places. Left as written, per the brief.

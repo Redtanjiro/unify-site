@@ -432,22 +432,11 @@ form.enq button{justify-self:start;background:none;border:0;cursor:pointer;font:
 .spark{display:inline-block;width:10px;aspect-ratio:1;background:var(--marigold);flex:none;
   clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%)}
 
-/* two teams + clocks */
+/* two teams */
 .teams .h2 em{font-style:italic;font-weight:300}
+.about-home .teams{margin-top:clamp(56px,7vw,96px);padding-top:clamp(40px,5vw,64px);border-top:1px solid var(--line)}
 .teams-body{display:grid;gap:44px}
 .teams .lede{font-size:clamp(17px,1.4vw,19px);line-height:1.85;color:var(--fg);max-width:58ch}
-.clocks{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:clamp(16px,3vw,40px);border-top:1px solid var(--line);padding-top:32px}
-.clock{margin:0;display:grid;justify-items:center;gap:14px;text-align:center}
-.clock svg{width:clamp(96px,10vw,132px);height:auto;overflow:visible}
-.clock .face{fill:none;stroke:var(--line);stroke-width:1}
-.clock .ticks line{stroke:var(--marigold);stroke-width:1}
-.clock .hh{stroke:var(--head);stroke-width:2.4;stroke-linecap:square}
-.clock .mm{stroke:var(--head);stroke-width:1.2;stroke-linecap:square}
-.clock .pin{fill:var(--marigold)}
-.clock figcaption{display:grid;gap:6px}
-.clock strong{font-family:var(--display);font-weight:300;font-size:clamp(24px,2.2vw,30px);color:var(--head)}
-.clocks .gap{display:grid;justify-items:center;gap:10px;text-align:center}
-.clocks .gap .label{color:var(--head)}
 
 /* events & occasions: 4 × 4 */
 .occ{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
@@ -558,8 +547,6 @@ form.enq.quick{grid-template-columns:1fr;gap:22px;margin-top:10px}
   .who-strip{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media (max-width:640px){
-  .clocks{grid-template-columns:1fr 1fr;row-gap:20px}
-  .clocks .gap{grid-column:1/-1;grid-row:2}
   .occ li{min-height:76px;font-size:16px;gap:10px}
   .regions{gap:14px}
   .stats.legacy{grid-template-columns:1fr}
@@ -586,10 +573,6 @@ a.inl{border-bottom:1px solid var(--marigold)}
 .lede-prose .link{justify-self:start;margin-top:10px}
 .sec-head .lede{font-size:clamp(17px,1.4vw,19px);line-height:1.85;color:var(--fg)}
 /* photo pair under About */
-.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-block:clamp(56px,7vw,96px)}
-.pair figure{margin:0;display:grid;gap:14px}
-.pair .plate{aspect-ratio:4/3}
-.pair figcaption{font-family:var(--display);font-style:italic;font-weight:300;font-size:clamp(18px,1.6vw,21px);color:var(--head)}
 .values.two{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 32px}
 /* Unify Standard */
 .std .cols2{align-items:center}
@@ -600,8 +583,6 @@ a.inl{border-bottom:1px solid var(--marigold)}
 .nums li{counter-increment:n;display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
 .nums li::before{content:counter(n,decimal-leading-zero);font-size:11px;letter-spacing:.22em;color:var(--marigold);padding-top:.35em}
 /* what we do */
-.whatwedo p{color:var(--muted);font-size:15px;max-width:40ch}
-.whatwedo a{align-content:start}
 /* three destination categories: picture + name, "See more" fades in on hover */
 .cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:56px}
 .cats a{display:grid;gap:14px;align-content:start}
@@ -643,7 +624,6 @@ footer .f-brand p{font-size:17px;line-height:1.6;max-width:42ch}
   .cats a:last-child .plate{aspect-ratio:3/2}
 }
 @media (max-width:640px){
-  .pair,.values.two,.cats,.rites.six{grid-template-columns:1fr}
   .cat-plates{grid-template-columns:1fr}.cat-plates .plate + .plate{display:none}
   .dest .plate .tag,.cat-plates .tag,.cats .tag{font-size:9px;padding:9px 12px}
   .cats .plate,.cats a:last-child .plate{aspect-ratio:4/3}

@@ -41,7 +41,7 @@ unify-site/
 ├── index.html              Page markup: invitation, header, menu, hero slideshow, envelope pocket, sixteen pages, footer, Enquire panel, gallery viewer
 ├── assets/
 │   ├── css/main.css        All styles; design tokens at the top in :root
-│   ├── js/main.js          Invitation, hero slideshow, scroll, routing, menu, Enquire panel, gallery + strips + viewer, clocks, counters, quiz, forms
+│   ├── js/main.js          Invitation, hero slideshow, scroll, routing, menu, Enquire panel, gallery + strips + viewer, counters, quiz, forms
 │   ├── video/
 │   │   ├── jaipur.mp4         Hero film (Jal Mahal, Jaipur) · 1600px wide, H.264, no audio, ~2.9 MB, loops
 │   │   ├── jaipur-m.mp4       Same film at 720px (~0.4 MB), served to phones by main.js
@@ -97,7 +97,7 @@ Timing knobs in `main.js`: `FD` (flap, 820 ms), `D` (pull, 3000 ms), and the `ss
 ### 4. Pages and navigation
 Hash routing, all in one file (`views` in `main.js`): `#home`, `#about`, `#services`, `#destinations`, `#royal`, `#coast`, `#ghats`, `#quiz`, `#process` (How we work), `#work`, `#gallery`, `#investment`, `#enquire` (team, contact and form), `#faq`, `#meaning` and `#terms`. Section links open their page and scroll to the section (`anchors`): `#standard`, `#occasions`, `#serve`, `#form`. The old prototype links `#experiences` and `#portfolio` redirect to `#services` and `#work`. Inner pages skip the film and open straight onto the pocket and card.
 
-**Home**, in the content doc's order: About (photo pair, two teams with live New Jersey and Udaipur clocks) · Our philosophy · A quarter century of celebrations (25 · 100+ · 50+) · The Unify Standard · What we do · Celebrate across India (three category cards) · quiz teaser · a gallery strip · testimonials strip · three FAQs · the shared call-to-action band.
+**Home**, in the content doc's order: About (two countries, one team) · Our philosophy · A quarter century of celebrations (25 · 100+ · 50+) · The Unify Standard · Celebrate across India (three category cards) · quiz teaser · a gallery strip · testimonials strip · three FAQs · the shared call-to-action band.
 
 **Destinations**: `#destinations` is an overview of three categories, each with its own page: Royal & Heritage (`#royal`: Udaipur, Jodhpur, Jaipur, Vadodara), Sand & Still Waters (`#coast`: Goa, Diu, Kerala) and Mountains & Sacred Ghats (`#ghats`: The Himalayas, Mussoorie, Rishikesh, Banaras). Each place's plate is tagged with the photo the content doc suggests.
 
