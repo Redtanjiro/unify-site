@@ -550,7 +550,6 @@ a.inl{border-bottom:1px solid var(--marigold)}
 /* photo pair under About */
 .values.two{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 32px}
 /* Unify Standard */
-.std .cols2{align-items:center}
 .std-team{margin-top:clamp(56px,7vw,96px)}
 .std-body{display:grid;gap:22px}
 .std-body > p{max-width:60ch}

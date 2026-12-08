@@ -4,29 +4,27 @@ SRC = '../drive-download-20261207T100922Z-1-001'
 # target path (no extension) : (source file, ratio w/h, vertical focus 0=top .5=centre 1=bottom[, horizontal focus, zoom])
 # zoom < 1 crops tighter than the largest box; used to keep client-name signboards out of frame.
 JOBS = {
- # destination category cards (stand-ins until Neel's three 4:5 stock photos arrive; keep these target names)
- 'assets/img/cat-royal':          ('C0330T01.JPG', 4/5, .5),
- 'assets/img/cat-coast':          ('_MG_8328.JPG', 4/5, .35, 1.0, .6),
- 'assets/img/cat-ghats':          ('4.jpg', 4/5, .5),
+ # destination category cards: frames from the three hero films (4K stills saved to ../_hero-frames/ by tools/hero_video.swift, never committed)
+ 'assets/img/cat-royal':          ('../_hero-frames/royal.jpg', 4/5, .5, .55),
+ 'assets/img/cat-coast':          ('../_hero-frames/coast.jpg', 4/5, .5, .3),
+ 'assets/img/cat-ghats':          ('../_hero-frames/ghats.jpg', 4/5, .5, .45),
  # about
  'assets/img/about-1': ('IMG_2151.JPG', 3/4, .5), 'assets/img/about-2': ('C0327T01.JPG', 3/4, .5),
  'assets/img/about-3': ('Melrish- 406-6956@4513005.jpg', 3/4, .5), 'assets/img/about-4': ('RRR_7832.jpeg', 3/4, .5),
  'assets/img/about-5': ('C0371T01.JPG', 3/4, .5), 'assets/img/about-6': ('IMG_2156.JPG', 3/4, .5),
  'assets/img/behind-scenes': ('DJI_0238.jpg', 4/3, .5),
- # services (Standard plates and the 4/5 work plates are cropped to their slot, not 4/3)
- 'assets/img/standard-services': ('IMG_2152.JPG', 4/5, .5),
- # our work
+ # our work (the 4/5 plates are cropped to their slot, not 4/3)
  'assets/img/work-1a': ('IMG_2138.JPG', 4/3, .5), 'assets/img/work-1b': ('IMG_2159.JPG', 4/5, .5),
  'assets/img/work-2a': ('C0341T01.JPG', 4/5, .4), 'assets/img/work-2b': ('C0359T01.JPG', 4/3, .5),
  'assets/img/work-3a': ('_MG_8197.JPG', 4/3, .5), 'assets/img/work-3b': ('_MG_8040.JPG', 4/5, .5),
- # gallery (tall 3/4, wide 4/3)
- 'assets/gallery/g01': ('C0385T01.JPG', 3/4, .5), 'assets/gallery/g02': ('0RP01693.jpg', 4/3, .5),
- 'assets/gallery/g03': ('IMG_2161.JPG', 4/3, .5), 'assets/gallery/g04': ('C0322T01.JPG', 3/4, .5),
- 'assets/gallery/g05': ('0B1A1443.jpeg', 4/3, .5), 'assets/gallery/g06': ('GNS01615.jpg', 3/4, .4),
- 'assets/gallery/g07': ('_MG_8462.JPG', 4/3, .5),
- 'assets/gallery/g09': ('RKB02287.jpg', 4/3, .5), 'assets/gallery/g13': ('_MG_9209.JPG', 3/4, .5),
- 'assets/gallery/g14': ('IMG_8146.JPG', 4/3, .45, .66, .5),
- 'assets/gallery/g15': ('_MG_8184.JPG', 3/4, .4), 'assets/gallery/g17': ('IMG_2155.JPG', 3/4, .5), 'assets/gallery/g21': ('_MG_8978.JPG', 4/3, .5), 'assets/gallery/g23': ('_MG_8339.JPG', 4/3, .5),
+ # gallery (tall 3/4, wide 4/3): the 14 strongest frames, picked 8 Dec for light and composition, no name signs, none repeated elsewhere on the site
+ 'assets/gallery/g01': ('C0363T01.JPG', 3/4, .5),  'assets/gallery/g02': ('RKB01938.jpg', 4/3, .5),
+ 'assets/gallery/g03': ('C0385T01.JPG', 3/4, .5),  'assets/gallery/g04': ('MVM04849.jpg', 4/3, .5, .6),
+ 'assets/gallery/g05': ('GNS01351.jpg', 3/4, .45), 'assets/gallery/g06': ('RKB02287.jpg', 4/3, .5),
+ 'assets/gallery/g07': ('_MG_9011.JPG', 4/3, .5),  'assets/gallery/g08': ('C0365T01.JPG', 3/4, .4),
+ 'assets/gallery/g09': ('IMG_2161.JPG', 4/3, .5),  'assets/gallery/g10': ('_MG_9209.JPG', 3/4, .5),
+ 'assets/gallery/g11': ('RKB04730.jpg', 4/3, .5),  'assets/gallery/g12': ('GNS02065.jpg', 4/3, .5),
+ 'assets/gallery/g13': ('IMG_8952.JPG', 4/3, .5),  'assets/gallery/g14': ('SAM02539.jpg', 4/3, .5),
 }
 def crop(im, r, fy, fx=.5, zoom=1):
     w, h = im.size

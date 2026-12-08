@@ -131,7 +131,7 @@ Anything the client hasn't supplied appears as a visible gold placeholder (`.dra
 ## Still placeholder
 
 - [x] Logo SVGs: traced from the Direction A slides in "Unify — Logo Directions.pdf". Swap in the designer's master vectors when available
-- [ ] Three destination stock photos for the category cards (`cat-royal`, `cat-coast`, `cat-ghats`, 4:5). Event photos are in (v15, `tools/prep_images.py`).
+- [x] Category card photos: stills from the hero films (v17). Event photos are in (v15, `tools/prep_images.py`); the gallery was re-picked in v17.
 - [x] Hero footage for all three slides (v16)
 - [ ] Prices: collections, destination budget ranges, sample proposal, payment schedule
 - [ ] Markcom numbers (100+ celebrations and 50+ awards are unverified, and 63+ awards has also been suggested; events delivered, cities and guests are `[__]`), founder name, team, client and hotel logos, partners

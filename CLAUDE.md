@@ -1,6 +1,6 @@
 # CLAUDE.md: Unify website handoff
 
-*Updated 8 December 2026, after v16 (the Dwija review: fewer sections, fewer pictures, more luxury). Earlier: v12 followed Anuja's content doc, "Unify Website Content Merged – Anuja Shah.docx".*
+*Updated 8 December 2026, after v17 (v16: the Dwija review, fewer sections, fewer pictures, more luxury; v17: Standard paragraph and photo removed, film-frame category cards, a re-picked gallery). Earlier: v12 followed Anuja's content doc, "Unify Website Content Merged – Anuja Shah.docx".*
 
 > **About v12.** Home, How we work, the rituals, FAQs, footer, destinations and quiz now follow Anuja's content document, verbatim except for the brand fixes listed in the commit bodies (D1). Neel accepted every default in the v12 brief's §0 (D1–D10). Services copy is still the v11 version written from the company profile.
 
@@ -61,7 +61,7 @@ The envelope arrives; the visitor breaks the seal (or clicks, presses Enter or S
 - `route()` is called once at the **end** of `main.js`, after the panel and gallery code, because it calls `closePanel()` and `closeLb()`. Keep it last.
 
 ### Cache-busting
-CSS and JS are linked as `main.css?v=16` and `main.js?v=16`. **Bump both on every push that changes either.**
+CSS and JS are linked as `main.css?v=17` and `main.js?v=17`. **Bump both on every push that changes either.**
 
 ---
 
@@ -91,14 +91,14 @@ Tokens in `:root` in `main.css`. Use them; add no new colours or fonts.
 
 ## 4. Site map (what's on each page now)
 
-**Photos (v15, trimmed in v16).** Real Markcom event photos fill these plates: the Unify Standard plate on Services, the three `.cats` cards (home and `#destinations`; stand-ins until Neel's three stock destination photos arrive, §6), the six `.who-strip` plates and the behind-the-scenes plate (About), both plates of each Our work case study, and the 14 gallery tiles. Each is an `<img>` inside the `.plate` (which keeps its ratio) with `srcset` of `NAME-m.jpg` (800px) and `NAME.jpg` (1600px), `loading="lazy"`. Files live in `assets/img/` and `assets/gallery/`, made by `tools/prep_images.py` from the originals in `../drive-download-20261207T100922Z-1-001/` (never commit the originals). Re-run the script to redo a crop; each job is `(source, ratio, vertical focus[, horizontal focus, zoom])`. **These are event photos, not place photos: never put one under a destination place name.** Two crops are zoomed to keep client-name welcome signs out of frame (`cat-coast`, `g14`); keep any future pick free of names on signs.
+**Photos (v15, trimmed in v16 and v17).** The three `.cats` cards (home and `#destinations`) are 4K stills from the hero films (Jal Mahal, beach, mountains), cropped 4:5. Real Markcom event photos fill the six `.who-strip` plates and the behind-the-scenes plate (About), both plates of each Our work case study, and the 14 gallery tiles. The gallery was re-picked from all 162 originals on 8 Dec for light and composition only: no stage shows, crowds, name signs, flare or clutter, and nothing repeated elsewhere on the site. Each is an `<img>` inside the `.plate` (which keeps its ratio) with `srcset` of `NAME-m.jpg` (800px) and `NAME.jpg` (1600px), `loading="lazy"`. Files live in `assets/img/` and `assets/gallery/`, made by `tools/prep_images.py` from the originals in `../drive-download-20261207T100922Z-1-001/` (never commit the originals). Re-run the script to redo a crop; each job is `(source, ratio, vertical focus[, horizontal focus, zoom])`. **These are event photos, not place photos: never put one under a destination place name.** Two crops are zoomed to keep client-name welcome signs out of frame (`cat-coast`, `g14`); keep any future pick free of names on signs.
 
 ### Home (`#v-home`), in the content doc's order
 1. **Sheet-head:** "Come home to say I do." + subline + "Enquire now →".
 2. **Our story** (`.about-home`, all centred, no images, no city names): label "Our story", h2 "All that's left is to come home, and celebrate." (an HTML comment flags it for Anuja), the doc's first two paragraphs (`.story-intro`); two hairline-topped blocks, **Your US team** and **Your India team** (`.story-teams`, side by side, one column ≤860px), reworded only from the doc's third paragraph; then "Two countries. One team." with its paragraph and "Enquire now →" (`.story-close`).
 3. **Our philosophy:** Certainty, Grace, Craft, Heritage (`.values.two`), "About us →".
 4. **A quarter century of celebrations** (`.stats.legacy`): 25 · 100+ · 50+ counting up. `<!-- confirm: 50+ or 63+ -->` sits by the awards figure (D6).
-   (The home Unify Standard teaser and What we do were removed in v16 and v14. The Standard lives on Services `#standard`.)
+   (The home Unify Standard teaser and What we do were removed in v16 and v14. On Services, `#standard` keeps only "One team, from first call to final farewell." and the "In writing" checklist; its paragraph and photo were removed in v17.)
 7. **Celebrate across India** (`.cats`): three category cards to `#royal`, `#coast`, `#ghats`; "See more →" fades in on hover and focus, always visible on touch. Then "A place of your own in mind?".
 8. **Quiz teaser** (`.quiz-teaser`) → `#quiz`.
 9. **Moments we've created** (`#homeGallery.strip.gal[data-gallery]`): all 14 tiles from `G` in a horizontal scroll strip with arrow buttons (`.strip-nav`) on desktop. Tiles still open the viewer.
@@ -111,7 +111,7 @@ Page head, a six-plate photo strip (`.who-strip`), founder letter (full width, n
 
 ### Services (`#v-services`)
 - "Everything, handled." / six `.svc` blocks with **Includes** lists (v11 copy from the profile; "A wedding monogram and identity", "Caterer tastings, shared on video" and "Shot lists for every ceremony" still need Neel's OK).
-- The guest journey, "Ceremonies, done right.", "Behind every function.", **The Unify Standard** (`#standard`: the doc's copy, then the seven checklist items under "In writing", D7), and the time-zone strip.
+- The guest journey, "Ceremonies, done right.", "Behind every function.", `#standard` ("One team, from first call to final farewell." with the five-part list, then the seven checklist items under "In writing", D7; the Unify Standard paragraph and photo were removed in v17), and the time-zone strip.
 
 ### Destinations (`#v-destinations`) and the three category pages
 - `#destinations` is an overview: the three category cards, "A place of your own in mind?", and the quiz teaser. (The `[Partner hotel]` grid was removed in v14.)
@@ -172,7 +172,7 @@ Open now:
 3. **Meaning behind the moment** was removed in full at Neel's call (8 Dec). The ritual copy is in git history (`c4a1a87`) if it comes back.
 4. **Services copy** is still the v11 profile version.
 5. **The FAQ "Where might we celebrate?"** answer names regions (Rajasthan, Gujarat, "the South") that don't map one-to-one to the eleven places. Left as written, per the brief.
-6. **Still to come:** three destination stock photos from Neel for the category cards (palace or fort, beach or backwaters, mountains or ghats; portrait 4:5). Prepare them with `tools/prep_images.py` under the same names (`cat-royal`, `cat-coast`, `cat-ghats`) and update the alt text. Gallery g06 carries the photographer's "Melrish" watermark. Two items from the 8 Dec review were skipped until Neel explains them: replacing an element "with Hyra", and "remove the writing parts". Also open: venue names, prices, team, testimonials, client and hotel logos, contact details, the founder's name.
+6. **Still to come:** Two items from the 8 Dec review were skipped until Neel explains them: replacing an element "with Hyra", and "remove the writing parts". Also open: venue names, prices, team, testimonials, client and hotel logos, contact details, the founder's name.
 
 ---
 

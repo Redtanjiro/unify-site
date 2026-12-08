@@ -215,20 +215,20 @@ $('enqQuick').addEventListener('submit', e => {
 /* ── Gallery: [ratio, caption, src, alt]. src is the path without extension: src.jpg (1600px) and src-m.jpg (800px).
    The home strip and the Gallery page both show all 14, in this order. ── */
 const G = [
-  ['tall','Pheras by the sacred fire','assets/gallery/g01','The couple seated at the sacred fire during the pheras'],
-  ['wide','A canopy of roses and crystal','assets/gallery/g02','A mandap canopy of red roses and crystal strands'],
-  ['wide','Under the sparklers','assets/gallery/g03','Bride and groom raise their joined hands beneath falling sparks'],
-  ['tall','The baraat arrives','assets/gallery/g04','The groom arrives on a white horse under a ceremonial umbrella'],
-  ['wide','A garden set for the evening','assets/gallery/g05','A lawn with hanging floral strands and pink seating'],
-  ['tall','Mehendi','assets/gallery/g06','The bride in pink and yellow, laughing at her mehendi'],
-  ['wide','Petals and colour at the haldi','assets/gallery/g07','Family dancing in a shower of petals and coloured powder'],
-  ['wide','Vows beneath a chandelier canopy','assets/gallery/g09','The couple face each other beneath a chandelier of flowers'],
-  ['tall','A table laid in gold','assets/gallery/g13','A long dinner table with gold chairs and a runner of flowers'],
-  ['wide','A floral path to the entrance','assets/gallery/g14','A pink path under arches of paper fans and flowers at dusk'],
-  ['tall','The ring exchange','assets/gallery/g15','A couple exchanging rings in the evening garden'],
-  ['tall','The bride’s entrance','assets/gallery/g17','The bride descends the stairs with torch-bearers on either side'],
-  ['wide','A ceremony lawn','assets/gallery/g21','A lilac aisle between white seating on an open lawn'],
-  ['wide','Blue jaali by the pool','assets/gallery/g23','A blue jaali walkway leading to a poolside lawn']
+  ['tall','Under falling petals','assets/gallery/g01','A bride in red walks through a shower of petals'],
+  ['wide','A poolside evening','assets/gallery/g02','Sparklers and drifting smoke along a pool, mirrored in the water at night'],
+  ['tall','Pheras by the sacred fire','assets/gallery/g03','The couple seated at the sacred fire during the pheras'],
+  ['wide','Mehendi in the garden','assets/gallery/g04','A woman smiles up from her mehendi, with green leaves behind her'],
+  ['tall','Jasmine and colour','assets/gallery/g05','A woman in pink and yellow holds strands of white flowers at night'],
+  ['wide','Vows beneath a chandelier canopy','assets/gallery/g06','The couple face each other beneath a canopy of crystal strands and red flowers'],
+  ['wide','A ceiling of white flowers','assets/gallery/g07','Strands of white flowers hung across an open courtyard'],
+  ['tall','The bride’s entrance','assets/gallery/g08','A bride smiles as she walks beneath a canopy of flowers held above her'],
+  ['wide','Under the sparklers','assets/gallery/g09','Bride and groom raise their joined hands beneath falling sparks'],
+  ['tall','A table laid in gold','assets/gallery/g10','A long marble table with a runner of flowers beneath gold arches'],
+  ['wide','Mehendi, side by side','assets/gallery/g11','A woman applies mehendi to a man’s hand, both smiling'],
+  ['wide','A swing of flowers','assets/gallery/g12','A woman seated on a swing framed by an arch of flowers at night'],
+  ['wide','A green arcade','assets/gallery/g13','A path beneath arches of leaves and hanging white flowers'],
+  ['wide','Mehendi night','assets/gallery/g14','A woman in pink on a flower-lit stage, wrapped in haze']
 ];
 const esc = t => String(t).replace(/&/g,'&amp;').replace(/"/g,'&quot;');
 const tileHTML = ([ratio, cap, src, alt], i) =>
