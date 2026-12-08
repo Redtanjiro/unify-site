@@ -4,8 +4,7 @@ SRC = '../drive-download-20261207T100922Z-1-001'
 # target path (no extension) : (source file, ratio w/h, vertical focus 0=top .5=centre 1=bottom[, horizontal focus, zoom])
 # zoom < 1 crops tighter than the largest box; used to keep client-name signboards out of frame.
 JOBS = {
- # home + destinations
- 'assets/img/standard-home':      ('IMG_2157.JPG', 4/5, .5),
+ # destination category cards (stand-ins until Neel's three 4:5 stock photos arrive; keep these target names)
  'assets/img/cat-royal':          ('C0330T01.JPG', 4/5, .5),
  'assets/img/cat-coast':          ('_MG_8328.JPG', 4/5, .35, 1.0, .6),
  'assets/img/cat-ghats':          ('4.jpg', 4/5, .5),
@@ -16,12 +15,6 @@ JOBS = {
  'assets/img/behind-scenes': ('DJI_0238.jpg', 4/3, .5),
  # services (Standard plates and the 4/5 work plates are cropped to their slot, not 4/3)
  'assets/img/standard-services': ('IMG_2152.JPG', 4/5, .5),
- # category page heads
- 'assets/img/royal-1': ('Picture153.jpg', 4/3, .5), 'assets/img/royal-2': ('IMG_0081.JPG', 4/3, .5), 'assets/img/royal-3': ('0B1A1506.jpeg', 4/3, .5),
- 'assets/img/coast-1': ('_MG_8279.JPG', 4/3, .5), 'assets/img/coast-2': ('RKB01938.jpg', 4/3, .5), 'assets/img/coast-3': ('MOHI1832.jpeg', 4/3, .5),
- 'assets/img/ghats-1': ('4.jpg', 4/3, .5), 'assets/img/ghats-2': ('DSC_4906.jpg', 4/3, .5), 'assets/img/ghats-3': ('_MG_9255.JPG', 4/3, .5),
- # meaning: Neel confirmed Ponkhvu only (Toran and Chooda held back)
- 'assets/img/rite-ponkhvu': ('_MG_8295.JPG', 4/3, .5),
  # our work
  'assets/img/work-1a': ('IMG_2138.JPG', 4/3, .5), 'assets/img/work-1b': ('IMG_2159.JPG', 4/5, .5),
  'assets/img/work-2a': ('C0341T01.JPG', 4/5, .4), 'assets/img/work-2b': ('C0359T01.JPG', 4/3, .5),
@@ -30,14 +23,10 @@ JOBS = {
  'assets/gallery/g01': ('C0385T01.JPG', 3/4, .5), 'assets/gallery/g02': ('0RP01693.jpg', 4/3, .5),
  'assets/gallery/g03': ('IMG_2161.JPG', 4/3, .5), 'assets/gallery/g04': ('C0322T01.JPG', 3/4, .5),
  'assets/gallery/g05': ('0B1A1443.jpeg', 4/3, .5), 'assets/gallery/g06': ('GNS01615.jpg', 3/4, .4),
- 'assets/gallery/g07': ('_MG_8462.JPG', 4/3, .5), 'assets/gallery/g08': ('C0372T01.JPG', 3/4, .5),
+ 'assets/gallery/g07': ('_MG_8462.JPG', 4/3, .5),
  'assets/gallery/g09': ('RKB02287.jpg', 4/3, .5), 'assets/gallery/g13': ('_MG_9209.JPG', 3/4, .5),
- 'assets/gallery/g14': ('IMG_8146.JPG', 4/3, .45, .66, .5), 'assets/gallery/g15': ('_MG_8184.JPG', 3/4, .4),
- 'assets/gallery/g16': ('IMG_2132.JPG', 4/3, .5), 'assets/gallery/g17': ('IMG_2155.JPG', 3/4, .5),
- 'assets/gallery/g18': ('_MG_9112.JPG', 4/3, .5), 'assets/gallery/g19': ('SAM02342.jpg', 4/3, .5),
- 'assets/gallery/g20': ('DSC_2598.jpeg', 4/3, .5), 'assets/gallery/g21': ('_MG_8978.JPG', 4/3, .5),
- 'assets/gallery/g22': ('DSC_0442.JPG', 4/3, .5), 'assets/gallery/g23': ('_MG_8339.JPG', 4/3, .5),
- 'assets/gallery/g24': ('IMG_2144.JPG', 3/4, .5),
+ 'assets/gallery/g14': ('IMG_8146.JPG', 4/3, .45, .66, .5),
+ 'assets/gallery/g15': ('_MG_8184.JPG', 3/4, .4), 'assets/gallery/g17': ('IMG_2155.JPG', 3/4, .5), 'assets/gallery/g21': ('_MG_8978.JPG', 4/3, .5), 'assets/gallery/g23': ('_MG_8339.JPG', 4/3, .5),
 }
 def crop(im, r, fy, fx=.5, zoom=1):
     w, h = im.size

@@ -38,15 +38,15 @@ or `npx serve .`
 
 ```
 unify-site/
-├── index.html              Page markup: invitation, header, menu, hero slideshow, envelope pocket, sixteen pages, footer, Enquire panel, gallery viewer
+├── index.html              Page markup: invitation, header, menu, hero slideshow, envelope pocket, fifteen pages, footer, Enquire panel, gallery viewer
 ├── assets/
 │   ├── css/main.css        All styles; design tokens at the top in :root
 │   ├── js/main.js          Invitation, hero slideshow, scroll, routing, menu, Enquire panel, gallery + strips + viewer, counters, quiz, forms
 │   ├── video/
-│   │   ├── jaipur.mp4         Hero film (Jal Mahal, Jaipur) · 1600px wide, H.264, no audio, ~2.9 MB, loops
-│   │   ├── jaipur-m.mp4       Same film at 720px (~0.4 MB), served to phones by main.js
-│   │   ├── jaipur-poster.jpg  First frame; shown on the envelope card and while the film loads
-│   │   └── (to come) hero-coast.mp4, hero-coast-m.mp4, hero-coast-poster.jpg, and the same three for hero-ghats
+│   │   ├── hero-royal.mp4        Slide 1: Jal Mahal, Jaipur, at dusk · 1600px, H.264, no audio, ~3.2 MB, loops
+│   │   ├── hero-coast.mp4        Slide 2: beach with thatched umbrellas · ~2.6 MB
+│   │   ├── hero-ghats.mp4        Slide 3: green mountain ridges · ~3.1 MB
+│   │   └── hero-*-m.mp4, hero-*-poster.jpg   720px phone versions (~0.5 MB) and first frames
 │   └── logo/               Monogram (ink + ivory) and lockup SVGs
 ├── CLAUDE.md               Handoff brief: positioning, rules, section-by-section content
 ├── .gitignore
@@ -83,8 +83,7 @@ Timing knobs in `main.js`: `FD` (flap, 820 ms), `D` (pull, 3000 ms), and the `ss
 
 ### 2. Hero slideshow (`.hero`)
 - `position: fixed` and full screen, with one slide per destination category, crossfading (opacity only) every 7 seconds.
-- Slide 1, Royal & Heritage, is the Jaipur film the invitation card hands off to. It plays muted, inline and looped. Screens 760px wide or narrower get `jaipur-m.mp4`. The content doc wants the Udaipur lake palace here; that's a footage swap.
-- Slides 2 and 3 (Sand & Still Waters, Mountains & Sacred Ghats) are labelled dark placeholders. Add footage as `assets/video/hero-coast.mp4`, `hero-coast-m.mp4` and `hero-coast-poster.jpg` (and the same for `hero-ghats`), then swap the placeholder `<div>` for the `<video>` shown in the HTML comment.
+- Slide 1, Royal & Heritage, is the Jal Mahal film (`hero-royal`) the invitation card hands off to. Slide 2, Sand & Still Waters, is `hero-coast`; slide 3, Mountains & Sacred Ghats, is `hero-ghats`. All play muted, inline and looped; screens 760px wide or narrower get the `-m.mp4` files. Slides 2 and 3 load when they first show.
 - Reduced motion shows slide 1 only.
 - **UNIFY** and **EVENTS & EXPERIENCES** start just under the header and float down to the bottom-left and bottom-right corners (`.hw`, 3.6 s). On phones both settle at bottom left.
 - The film and the slideshow pause once the pocket fully covers them, to save battery.
@@ -95,13 +94,13 @@ Timing knobs in `main.js`: `FD` (flap, 820 ms), `D` (pull, 3000 ms), and the `ss
 - The header is clear over the film and turns the paper colour once the pocket reaches the top.
 
 ### 4. Pages and navigation
-Hash routing, all in one file (`views` in `main.js`): `#home`, `#about`, `#services`, `#destinations`, `#royal`, `#coast`, `#ghats`, `#quiz`, `#process` (How we work), `#work`, `#gallery`, `#investment`, `#enquire` (team, contact and form), `#faq`, `#meaning` and `#terms`. Section links open their page and scroll to the section (`anchors`): `#standard`, `#occasions`, `#serve`, `#form`. The old prototype links `#experiences` and `#portfolio` redirect to `#services` and `#work`. Inner pages skip the film and open straight onto the pocket and card.
+Hash routing, all in one file (`views` in `main.js`): `#home`, `#about`, `#services`, `#destinations`, `#royal`, `#coast`, `#ghats`, `#quiz`, `#process` (How we work), `#work`, `#gallery`, `#investment`, `#enquire` (team, contact and form), `#faq` and `#terms`. Section links open their page and scroll to the section (`anchors`): `#standard`, `#serve`, `#form`. Old links `#experiences` and `#meaning` redirect to `#services`, and `#portfolio` to `#work`. Inner pages skip the film and open straight onto the pocket and card.
 
-**Home**, in the content doc's order: About (two countries, one team) · Our philosophy · A quarter century of celebrations (25 · 100+ · 50+) · The Unify Standard · Celebrate across India (three category cards) · quiz teaser · a gallery strip · testimonials strip · three FAQs · the shared call-to-action band.
+**Home**: Our story (centred, with Your US team and Your India team blocks) · Our philosophy · A quarter century of celebrations (25 · 100+ · 50+) · Celebrate across India (three category cards) · quiz teaser · a gallery strip · testimonials strip · three FAQs · the shared call-to-action band.
 
-**Destinations**: `#destinations` is an overview of three categories, each with its own page: Royal & Heritage (`#royal`: Udaipur, Jodhpur, Jaipur, Vadodara), Sand & Still Waters (`#coast`: Goa, Diu, Kerala) and Mountains & Sacred Ghats (`#ghats`: The Himalayas, Mussoorie, Rishikesh, Banaras). Each place's plate is tagged with the photo the content doc suggests.
+**Destinations**: `#destinations` is an overview of three categories, each with its own page: Royal & Heritage (`#royal`: Udaipur, Jodhpur, Jaipur, Vadodara), Sand & Still Waters (`#coast`: Goa, Diu, Kerala) and Mountains & Sacred Ghats (`#ghats`: The Himalayas, Mussoorie, Rishikesh, Banaras). Each category page lists its places as short text (name, tagline, one line), with no photos.
 
-**Gallery** (`#gallery`): 24 placeholder tiles from the `G` array in `main.js`, filtered by Décor, Rituals, Families, Venues and Films. Home shows 12 of them in a horizontal strip. Any tile opens the fullscreen viewer (arrows, swipe, Esc). Add a 4th `src` field to an entry in `G` and the tile shows that file.
+**Gallery** (`#gallery`): 14 photos from the `G` array in `main.js`, no filters. Home shows the same 14 in a horizontal strip. Any tile opens the fullscreen viewer (arrows, swipe, Esc).
 
 **Enquire tab**: a maroon tab on the right edge (bottom-right on phones) appears once you scroll past the film, on every page except Enquire. It opens a side panel with a short form.
 
@@ -132,26 +131,26 @@ Anything the client hasn't supplied appears as a visible gold placeholder (`.dra
 ## Still placeholder
 
 - [x] Logo SVGs: traced from the Direction A slides in "Unify — Logo Directions.pdf". Swap in the designer's master vectors when available
-- [ ] Final venue film: swap `assets/video/jaipur.mp4`, `jaipur-m.mp4` and `jaipur-poster.jpg`, keeping the same names
-- [ ] Place photography for the eleven `.dest` plates (their tags are the shot list), the founder portrait, five rituals and the gallery films. Event photos are in (v15, `tools/prep_images.py`).
-- [ ] Hero footage: Udaipur lake palace for slide 1, and the coast and ghats slides
+- [ ] Three destination stock photos for the category cards (`cat-royal`, `cat-coast`, `cat-ghats`, 4:5). Event photos are in (v15, `tools/prep_images.py`).
+- [x] Hero footage for all three slides (v16)
 - [ ] Prices: collections, destination budget ranges, sample proposal, payment schedule
 - [ ] Markcom numbers (100+ celebrations and 50+ awards are unverified, and 63+ awards has also been suggested; events delivered, cities and guests are `[__]`), founder name, team, client and hotel logos, partners
-- [ ] Ritual descriptions on "Meaning behind the moment": cultural check
 - [ ] Case studies and testimonials
 - [ ] Contact details (email, phone, domain). No WhatsApp on the site, at the client's request
 - [ ] Policies: changes and cancellation, guest visas, multi-faith weddings, terms
 - [ ] Enquiry form backend
 
-## Video export settings (for the final film)
+## Video export settings (hero films)
+
+No ffmpeg is needed: `tools/hero_video.swift` uses macOS's AVFoundation (usage at the top of the file).
 
 ```bash
-ffmpeg -i source.mp4 -an -vf "scale='min(1600,iw)':-2,fps=30" \
-  -c:v libx264 -preset slow -crf 26 -pix_fmt yuv420p -movflags +faststart \
-  assets/video/jaipur.mp4
-ffmpeg -ss 1 -i assets/video/jaipur.mp4 -frames:v 1 -q:v 4 assets/video/jaipur-poster.jpg
+swiftc -O tools/hero_video.swift -o /tmp/hv
+/tmp/hv encode source.mp4 START END 1600 2400000 assets/video/hero-NAME.mp4
+/tmp/hv encode source.mp4 START END 720 420000 assets/video/hero-NAME-m.mp4
+/tmp/hv still source.mp4 START 1600 assets/video/hero-NAME-poster.jpg 0.5
 ```
-Aim for under 4 MB. `-an` strips audio and `+faststart` lets it start playing before it has fully downloaded.
+With ffmpeg, the equivalent is `-an -vf "scale=1600:-2,fps=30" -c:v libx264 -crf 26 -pix_fmt yuv420p -movflags +faststart`. Aim for under 3.5 MB per wide film. `-an` strips audio and `+faststart` lets it start playing before it has fully downloaded.
 
 ## Deploy
 

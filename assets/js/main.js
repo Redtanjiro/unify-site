@@ -18,17 +18,17 @@ fetch(MONO).then(r => r.ok ? r.text() : Promise.reject()).then(txt => {
   document.querySelectorAll('.mono').forEach(el => { el.innerHTML = '<img alt="" src="assets/logo/unify-monogram-ivory.svg?v=10">'; });
 });
 
-/* ── Hero film: Jal Mahal, looped. Phones get the lighter 720px file ── */
+/* ── Hero film 1: Jal Mahal, looped. Phones get the lighter 720px file ── */
 const vids = [$('vidA')]; let cur = 0;
 const small = matchMedia('(max-width: 760px)').matches;
-vids[0].src = `assets/video/jaipur${small ? '-m' : ''}.mp4`;
+vids[0].src = `assets/video/${vids[0].dataset.clip}${small ? '-m' : ''}.mp4`;
 function playClip(i){
   const v = vids[i];
   const p = v.play(); if (p && p.catch) p.catch(()=>{});
   v.classList.add('on'); cur = i;
 }
 vids[0].classList.add('on');
-vids[0].addEventListener('error', () => { $('hero').style.background = '#1d1411 url(assets/video/jaipur-poster.jpg) center/cover'; });
+vids[0].addEventListener('error', () => { $('hero').style.background = '#1d1411 url(assets/video/hero-royal-poster.jpg) center/cover'; });
 
 /* ── Hero slideshow: one slide per destination category, crossfading (opacity only) every 7 s.
    Slide 1 is the film the invitation card hands off to. Reduced motion shows slide 1 only. ── */
@@ -128,9 +128,9 @@ let autoT;
 document.documentElement.style.overflow = 'hidden'; autoT = setTimeout(open, 9000);
 
 /* ── Header: clear over the film, solid on paper ── */
-const views = ['home','about','services','destinations','royal','coast','ghats','quiz','process','work','gallery','investment','enquire','faq','meaning','terms'];
-const moved = {experiences:'services', portfolio:'work'};   // old prototype links
-const anchors = {standard:'services', occasions:'services', serve:'about', form:'enquire'};   // section → its page
+const views = ['home','about','services','destinations','royal','coast','ghats','quiz','process','work','gallery','investment','enquire','faq','terms'];
+const moved = {experiences:'services', portfolio:'work', meaning:'services'};   // old links (Meaning page removed 8 Dec 2026)
+const anchors = {standard:'services', serve:'about', form:'enquire'};   // section → its page
 let page = 'home';
 const invite = $('invite'), fab = $('enqFab');
 function onScroll(){
@@ -149,7 +149,7 @@ function route(){
   if (moved[h]) { location.replace('#' + moved[h]); return; }
   page = views.includes(h) ? h : (anchors[h] || 'home');
   views.forEach(v=>$('v-'+v).classList.toggle('on', v===page));
-  const navPage = {royal:'destinations', coast:'destinations', ghats:'destinations', quiz:'destinations', meaning:'services'}[page] || page;
+  const navPage = {royal:'destinations', coast:'destinations', ghats:'destinations', quiz:'destinations'}[page] || page;
   document.querySelectorAll('nav.links a, .menu-links a').forEach(a=>{ if (a.getAttribute('href')==='#'+navPage) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
   $('ctaBand').hidden = page === 'enquire';
   document.body.classList.toggle('inner', page !== 'home');
@@ -212,66 +212,45 @@ $('enqQuick').addEventListener('submit', e => {
   note.textContent = `Thank you, ${name}. This prototype doesn't send enquiries yet; on the live site a planner replies to arrange your call.`;
 });
 
-/* ── Gallery: [ratio, kind, caption, src?, alt?]. src is the path without extension: src.jpg (1600px) and src-m.jpg (800px).
-   Films have no src yet and stay placeholders. The home strip takes the first 9 photos and the 3 films, so order matters. ── */
+/* ── Gallery: [ratio, caption, src, alt]. src is the path without extension: src.jpg (1600px) and src-m.jpg (800px).
+   The home strip and the Gallery page both show all 14, in this order. ── */
 const G = [
-  ['tall','Rituals','Pheras by the sacred fire','assets/gallery/g01','The couple seated at the sacred fire during the pheras'],
-  ['wide','Décor','A canopy of roses and crystal','assets/gallery/g02','A mandap canopy of red roses and crystal strands'],
-  ['wide','Families','Under the sparklers','assets/gallery/g03','Bride and groom raise their joined hands beneath falling sparks'],
-  ['tall','Rituals','The baraat arrives','assets/gallery/g04','The groom arrives on a white horse under a ceremonial umbrella'],
-  ['wide','Venues','A garden set for the evening','assets/gallery/g05','A lawn with hanging floral strands and pink seating'],
-  ['tall','Rituals','Mehendi','assets/gallery/g06','The bride in pink and yellow, laughing at her mehendi'],
-  ['wide','Families','Petals and colour at the haldi','assets/gallery/g07','Family dancing in a shower of petals and coloured powder'],
-  ['tall','Décor','Marigold strings','assets/gallery/g08','Strings of red and white flowers hung from the ceiling'],
-  ['wide','Rituals','Vows beneath a chandelier canopy','assets/gallery/g09','The couple face each other beneath a chandelier of flowers'],
-  ['wide','Films','Wedding film'], ['sq','Films','Sangeet film'], ['wide','Films','Highlights'],
-  ['tall','Décor','A table laid in gold','assets/gallery/g13','A long dinner table with gold chairs and a runner of flowers'],
-  ['wide','Venues','A path through arches of colour','assets/gallery/g14','A pink path under arches of paper fans and flowers at dusk'],
-  ['tall','Rituals','The ring exchange','assets/gallery/g15','A couple exchanging rings in the evening garden'],
-  ['wide','Families','Family portrait','assets/gallery/g16','A family in red and gold before a marigold backdrop'],
-  ['tall','Rituals','The bride’s entrance','assets/gallery/g17','The bride descends the stairs with torch-bearers on either side'],
-  ['wide','Rituals','The baraat, in full voice','assets/gallery/g18','Guests in saafas dancing through the baraat'],
-  ['wide','Families','Sangeet night','assets/gallery/g19','Women in bright lehengas dancing under stage lights'],
-  ['wide','Families','Garba','assets/gallery/g20','Guests in chaniya cholis dancing garba on the lawn'],
-  ['wide','Venues','A ceremony lawn','assets/gallery/g21','A lilac aisle between white seating on an open lawn'],
-  ['wide','Décor','A stage in gold','assets/gallery/g22','A gold and white reception stage beneath a crown of lights'],
-  ['wide','Venues','Blue jaali by the pool','assets/gallery/g23','A blue jaali walkway leading to a poolside lawn'],
-  ['tall','Décor','A home dressed for the wedding','assets/gallery/g24','A doorway framed in marigolds and leaves at the family home']
+  ['tall','Pheras by the sacred fire','assets/gallery/g01','The couple seated at the sacred fire during the pheras'],
+  ['wide','A canopy of roses and crystal','assets/gallery/g02','A mandap canopy of red roses and crystal strands'],
+  ['wide','Under the sparklers','assets/gallery/g03','Bride and groom raise their joined hands beneath falling sparks'],
+  ['tall','The baraat arrives','assets/gallery/g04','The groom arrives on a white horse under a ceremonial umbrella'],
+  ['wide','A garden set for the evening','assets/gallery/g05','A lawn with hanging floral strands and pink seating'],
+  ['tall','Mehendi','assets/gallery/g06','The bride in pink and yellow, laughing at her mehendi'],
+  ['wide','Petals and colour at the haldi','assets/gallery/g07','Family dancing in a shower of petals and coloured powder'],
+  ['wide','Vows beneath a chandelier canopy','assets/gallery/g09','The couple face each other beneath a chandelier of flowers'],
+  ['tall','A table laid in gold','assets/gallery/g13','A long dinner table with gold chairs and a runner of flowers'],
+  ['wide','A floral path to the entrance','assets/gallery/g14','A pink path under arches of paper fans and flowers at dusk'],
+  ['tall','The ring exchange','assets/gallery/g15','A couple exchanging rings in the evening garden'],
+  ['tall','The bride’s entrance','assets/gallery/g17','The bride descends the stairs with torch-bearers on either side'],
+  ['wide','A ceremony lawn','assets/gallery/g21','A lilac aisle between white seating on an open lawn'],
+  ['wide','Blue jaali by the pool','assets/gallery/g23','A blue jaali walkway leading to a poolside lawn']
 ];
 const esc = t => String(t).replace(/&/g,'&amp;').replace(/"/g,'&quot;');
-const tileHTML = ([ratio, kind, cap, src, alt], i) => {
-  const film = kind === 'Films', photo = src && !film;
-  return `<button type="button" class="tile ${ratio}${film?' film':''}${photo?' has-img':''}" data-i="${i}" data-kind="${kind}" data-cap="${esc(cap)}"${photo?` data-src="${src}.jpg" data-alt="${esc(alt||cap)}"`:''}${film&&src?` data-src="${src}" data-type="video"`:''} aria-label="${esc(cap)}${photo?'':`, ${film?'film':'photo'} to come`}. Open in viewer">`
-    + (photo ? `<img src="${src}-m.jpg" srcset="${src}-m.jpg 800w, ${src}.jpg 1600w" sizes="(max-width:640px) 50vw, 25vw" alt="${esc(alt||cap)}" loading="lazy" decoding="async">`
-             : `<span class="tag">${kind}<span class="tc"> · ${film?'film':'photo'} to come</span></span>`)
-    + (film ? '<span class="play" aria-hidden="true"></span>' : '') + '</button>';
-};
-const photos = G.map((g, i) => [g, i]).filter(([g]) => g[1] !== 'Films').slice(0, 9), films = G.map((g, i) => [g, i]).filter(([g]) => g[1] === 'Films').slice(0, 3);
-const homeSet = [...photos.slice(0,3), films[0], ...photos.slice(3,6), films[1], ...photos.slice(6), films[2]];
-$('homeGallery').innerHTML = homeSet.map(([g, i]) => tileHTML(g, i)).join('');
-$('galleryGrid').innerHTML = G.map(tileHTML).join('');
+const tileHTML = ([ratio, cap, src, alt], i) =>
+  `<button type="button" class="tile ${ratio} has-img" data-i="${i}" data-cap="${esc(cap)}" data-src="${src}.jpg" data-alt="${esc(alt)}" aria-label="${esc(cap)}. Open in viewer">`
+  + `<img src="${src}-m.jpg" srcset="${src}-m.jpg 800w, ${src}.jpg 1600w" sizes="(max-width:640px) 50vw, 25vw" alt="${esc(alt)}" loading="lazy" decoding="async"></button>`;
+$('homeGallery').innerHTML = $('galleryGrid').innerHTML = G.map(tileHTML).join('');
 /* Strips: arrows scroll the strip that follows them by most of its width; swipe and trackpad scroll natively */
 document.querySelectorAll('.strip-nav').forEach(n => {
   const s = n.closest('section').querySelector('.strip');
   n.querySelector('.prev').addEventListener('click', () => s.scrollBy({left: -s.clientWidth * .8, behavior: reduce ? 'auto' : 'smooth'}));
   n.querySelector('.next').addEventListener('click', () => s.scrollBy({left: s.clientWidth * .8, behavior: reduce ? 'auto' : 'smooth'}));
 });
-document.querySelectorAll('.gfilter button').forEach(b => b.addEventListener('click', () => {
-  document.querySelectorAll('.gfilter button').forEach(x => x.setAttribute('aria-pressed', x === b));
-  const k = b.dataset.k;
-  $('galleryGrid').querySelectorAll('.tile').forEach(t => { t.hidden = k !== 'All' && t.dataset.kind !== k; });
-}));
 
 /* ── Viewer: any tile inside [data-gallery] ── */
 const lb = $('lb'); let lbSet = [], lbI = 0, lbFrom = null;
 function showLb(){
-  const t = lbSet[lbI], kind = t.dataset.kind, src = t.dataset.src;
-  $('lbStage').innerHTML = src ? (t.dataset.type === 'video' ? `<video src="${src}" controls autoplay playsinline></video>` : `<img src="${src}" alt="${t.dataset.alt || t.dataset.cap}">`)
-    : `<div class="plate ${t.classList.contains('tall')?'tall':t.classList.contains('wide')?'wide':'sq'}"><span class="tag">${kind} · ${kind==='Films'?'film':'photo'} to come</span></div>`;
+  const t = lbSet[lbI];
+  $('lbStage').innerHTML = `<img src="${t.dataset.src}" alt="${t.dataset.alt}">`;
   $('lbCap').textContent = t.dataset.cap; $('lbCount').textContent = `${lbI + 1} / ${lbSet.length}`;
 }
 function openLb(tile){
-  lbFrom = tile; lbSet = [...tile.closest('[data-gallery]').querySelectorAll('.tile:not([hidden])')]; lbI = lbSet.indexOf(tile);
+  lbFrom = tile; lbSet = [...tile.closest('[data-gallery]').querySelectorAll('.tile')]; lbI = lbSet.indexOf(tile);
   showLb(); lb.hidden = false; void lb.offsetWidth; lb.classList.add('on'); lock(); $('lbClose').focus();
 }
 function closeLb(refocus = true){

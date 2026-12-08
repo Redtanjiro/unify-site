@@ -6,11 +6,11 @@
 <title>Unify — Destination weddings in India</title>
 <meta name="description" content="Come home to say I do. Destination weddings in India, planned for couples who live everywhere else. One team in India, backed by 25 years of Markcom.">
 <link rel="icon" href="assets/logo/unify-monogram.svg?v=10" type="image/svg+xml">
-<link rel="preload" href="assets/video/jaipur-poster.jpg" as="image">
+<link rel="preload" href="assets/video/hero-royal-poster.jpg" as="image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wght@0,200;0,300;0,400;1,300&family=Noto+Serif:wght@300;400&display=swap">
-<link rel="stylesheet" href="assets/css/main.css?v=15">
+<link rel="stylesheet" href="assets/css/main.css?v=16">
 </head>
 <body>
 <!-- Invitation -->
@@ -72,13 +72,11 @@
 
 <main>
 <section class="hero" id="hero">
-  <!-- src is set in main.js: jaipur.mp4 (1600px) on wide screens, jaipur-m.mp4 (720px) on phones -->
-  <video id="vidA" class="slide" muted playsinline loop preload="auto" poster="assets/video/jaipur-poster.jpg" data-clip="jaipur" data-label="Royal &amp; Heritage"></video>
-  <!-- Slides 2 and 3 are placeholders until footage arrives. To add one, replace the div with:
-       <video class="slide" muted playsinline loop preload="none" poster="assets/video/hero-coast-poster.jpg" data-src="hero-coast" data-label="Sand &amp; Still Waters"></video>
-       main.js loads hero-coast.mp4 (or hero-coast-m.mp4 on phones) when the slide first shows. Same for hero-ghats. -->
-  <div class="slide ph" data-label="Sand &amp; Still Waters"><span class="tag">Sand &amp; Still Waters · film to come</span></div>
-  <div class="slide ph" data-label="Mountains &amp; Sacred Ghats"><span class="tag">Mountains &amp; Sacred Ghats · film to come</span></div>
+  <!-- Three slides, one per destination category. main.js sets each src: hero-NAME.mp4 (1600px) on wide screens, hero-NAME-m.mp4 (720px) on phones.
+       Slide 1 (#vidA, Jal Mahal) is the film the invitation card hands off to; slides 2 and 3 load when they first show. -->
+  <video id="vidA" class="slide" muted playsinline loop preload="auto" poster="assets/video/hero-royal-poster.jpg" data-clip="hero-royal" data-label="Royal &amp; Heritage"></video>
+  <video class="slide" muted playsinline loop preload="none" poster="assets/video/hero-coast-poster.jpg" data-src="hero-coast" data-label="Sand &amp; Still Waters"></video>
+  <video class="slide" muted playsinline loop preload="none" poster="assets/video/hero-ghats-poster.jpg" data-src="hero-ghats" data-label="Mountains &amp; Sacred Ghats"></video>
   <h1 class="hw hw-l">Unify</h1>
   <p class="hw hw-r">Events &amp; Experiences</p>
 </section>
@@ -97,20 +95,20 @@
 <!-- ═════════ HOME ═════════ -->
 <div class="view" id="v-home"><div class="wrap">
   <section class="band about-home">
-    <div class="split">
-      <div class="sec-head"><span class="label">About</span><!-- doc h2 was "Come home to say I do."; changed to avoid repeating the hero. Confirm with Anuja. --><h2 class="h2">All that’s left is to come home, and celebrate.</h2></div>
-      <div class="prose lede-prose">
-        <p>Some moments are made to last forever. Unify Events and Experiences is here to make sure a million little things are handled, so you can enjoy your big day.</p>
-        <p>We plan and manage weddings in India for couples who live abroad, from the first idea to the final farewell. The palace is chosen, the florals are sourced at dawn and the shehnai is cued to the minute. Your guests are met at the airport by name. Every ceremony unfolds exactly as it should.</p>
-        <p>One team works across two continents. Your US team plans with you in your own hours, and your India team brings every detail to life on the ground. From the first conversation to the final vidaai, you’ll be known, looked after and never left wondering.</p>
-        <a class="link" href="#enquire">Enquire now <span class="ar">→</span></a>
-      </div>
+    <div class="story-intro">
+      <span class="label">Our story</span><!-- doc h2 was "Come home to say I do."; changed to avoid repeating the hero. Confirm with Anuja. -->
+      <h2 class="h2">All that’s left is to come home, and celebrate.</h2>
+      <p>Some moments are made to last forever. Unify Events and Experiences is here to make sure a million little things are handled, so you can enjoy your big day.</p>
+      <p>We plan and manage weddings in India for couples who live abroad, from the first idea to the final farewell. The palace is chosen, the florals are sourced at dawn and the shehnai is cued to the minute. Your guests are met at the airport by name. Every ceremony unfolds exactly as it should.</p>
     </div>
-    <div class="split teams">
-      <div class="sec-head"><h3 class="h3">Two countries. One team.</h3></div>
-      <div class="teams-body">
-        <p class="lede">From your first conversation in the US to the final celebration in India, you have one connected team working together, without the stress of managing multiple vendors or depending on family and friends to coordinate arrangements on your behalf.</p>
-      </div>
+    <div class="story-teams">
+      <div><h3>Your US team</h3><p>Your US team plans with you in your own hours. From the first conversation, you’ll be known, looked after and never left wondering.</p></div>
+      <div><h3>Your India team</h3><p>Your India team brings every detail to life on the ground, from the first idea to the final vidaai.</p></div>
+    </div>
+    <div class="story-close">
+      <h3 class="h3">Two countries. One team.</h3>
+      <p>From your first conversation in the US to the final celebration in India, you have one connected team working together, without the stress of managing multiple vendors or depending on family and friends to coordinate arrangements on your behalf.</p>
+      <a class="link" href="#enquire">Enquire now <span class="ar">→</span></a>
     </div>
   </section>
 
@@ -135,30 +133,6 @@
       <!-- confirm: 50+ or 63+ -->
       <div><dt data-count="50" data-suffix="+">50+</dt><dd>Awards for event excellence</dd></div>
     </dl>
-  </section>
-
-  <section class="band std" style="padding-top:0">
-    <div class="cols2">
-      <div class="sec-head"><span class="label">The Unify Standard</span><h2 class="h2">The Unify Standard</h2>
-        <p class="lede">Some promises are simply understood. Ours is quiet, constant transparency: you’ll always know where things stand, and who is holding them. We hold every detail to the same standard, from the first bloom to the last flicker of candlelight. Your family becomes ours, and every guest is received as we would receive our own. Behind every moment, a team stands ready for whatever the day may bring, so that all you’ll ever see is the celebration.</p>
-        <a class="link" href="#standard">Read the Unify Standard <span class="ar">→</span></a>
-      </div>
-      <div class="plate" style="aspect-ratio:4/5"><img src="assets/img/standard-home-m.jpg" srcset="assets/img/standard-home-m.jpg 800w, assets/img/standard-home.jpg 1600w" sizes="(max-width:860px) 100vw, 50vw" alt="A wedding ceremony beneath hanging flowers, with the team at work nearby" loading="lazy" decoding="async"></div>
-    </div>
-    <div class="split std-team">
-      <div class="sec-head"><h3 class="h3">One team, from first call to final farewell.</h3></div>
-      <div class="std-body">
-        <p>Our US and India teams work as one, connecting:</p>
-        <ol class="nums">
-          <li>Client communication and planning support from your US team.</li>
-          <li>Wedding concepts, creative planning and customised proposals.</li>
-          <li>Venue, hotel and vendor coordination in India.</li>
-          <li>Technical production, logistics and event operations.</li>
-          <li>On-ground coordination and execution.</li>
-        </ol>
-        <p>One connected approach, so that planning across two countries feels convenient, coordinated and accountable.</p>
-      </div>
-    </div>
   </section>
 
   <section class="band" style="padding-top:0">
@@ -228,7 +202,7 @@
     <div class="plate"><img src="assets/img/about-4-m.jpg" srcset="assets/img/about-4-m.jpg 800w, assets/img/about-4.jpg 1600w" sizes="(max-width:640px) 50vw, 16vw" alt="Marigold strings and tassels hung from a tree" loading="lazy" decoding="async"></div><div class="plate"><img src="assets/img/about-5-m.jpg" srcset="assets/img/about-5-m.jpg 800w, assets/img/about-5.jpg 1600w" sizes="(max-width:640px) 50vw, 16vw" alt="Family gathered under hanging red flowers during a ceremony" loading="lazy" decoding="async"></div><div class="plate"><img src="assets/img/about-6-m.jpg" srcset="assets/img/about-6-m.jpg 800w, assets/img/about-6.jpg 1600w" sizes="(max-width:640px) 50vw, 16vw" alt="The bride’s entrance through cold sparklers" loading="lazy" decoding="async"></div>
   </section>
 
-  <section class="band cols2" style="padding-top:0">
+  <section class="band" style="padding-top:0">
     <div class="letter">
       <span class="label">A note from our founder</span>
       <p>For twenty-five years, Markcom has run large events across India, with the quiet discipline that keeps every one of them on time.</p>
@@ -236,7 +210,6 @@
       <p>We would be honoured to bring you home for yours.</p>
       <p class="sign"><span class="draft">[Founder name]</span><small>Founder, Unify · Markcom</small></p>
     </div>
-    <div class="plate" style="aspect-ratio:4/5"><span class="tag">Founder · photo to come</span></div>
   </section>
 
   <section class="band" style="padding-top:0">
@@ -369,28 +342,6 @@
     </article>
   </section>
 
-  <section class="band occasions" id="occasions">
-    <div class="sec-head"><span class="label">What we plan</span><h2 class="h2">Events &amp; occasions</h2></div>
-    <ul class="occ">
-      <li><i class="spark" aria-hidden="true"></i>Kankotri Lekhan</li>
-      <li><i class="spark" aria-hidden="true"></i>Engagement</li>
-      <li><i class="spark" aria-hidden="true"></i>Ganesh Sthapan</li>
-      <li><i class="spark" aria-hidden="true"></i>Mehendi</li>
-      <li><i class="spark" aria-hidden="true"></i>Haldi / Carnival</li>
-      <li><i class="spark" aria-hidden="true"></i>Garba / Dandia</li>
-      <li><i class="spark" aria-hidden="true"></i>Sangeet</li>
-      <li><i class="spark" aria-hidden="true"></i>Bhaat / Mameru</li>
-      <li><i class="spark" aria-hidden="true"></i>Bachelors / Bachelorette</li>
-      <li><i class="spark" aria-hidden="true"></i>Baraat</li>
-      <li><i class="spark" aria-hidden="true"></i>Milni</li>
-      <li><i class="spark" aria-hidden="true"></i>Wedding</li>
-      <li><i class="spark" aria-hidden="true"></i>Reception</li>
-      <li><i class="spark" aria-hidden="true"></i>Anniversary</li>
-      <li><i class="spark" aria-hidden="true"></i>Birthday</li>
-      <li><i class="spark" aria-hidden="true"></i>Reunion</li>
-    </ul>
-  </section>
-
   <section class="band" style="padding-top:0">
     <div class="sec-head"><span class="label">The guest journey</span><h2 class="h2">From the first invitation to the last farewell</h2></div>
     <div class="steps six">
@@ -408,11 +359,6 @@
     <span class="label">Ceremonies, done right.</span>
     <h2 class="big">Every ritual, in its proper order.</h2>
     <p class="lede">Pandit and ritual coordination, family-role planning and a run-of-show for each ceremony, with gentle guidance for guests new to Indian traditions. Both families’ customs are honoured, with room for your own touch.</p>
-  </section>
-
-  <section class="band split" style="padding-top:0">
-    <div class="sec-head"><span class="label">Meaning behind the moment</span><h2 class="h2">The meaning behind the moment</h2></div>
-    <div class="sec-head"><p class="muted">Six rituals from Gujarati, Punjabi, Rajasthani, Sikh, Parsi and Kannada weddings, and what each one means.</p><a class="link" href="#meaning">Read about the rituals <span class="ar">→</span></a></div>
   </section>
 
   <section class="band statement" style="padding-top:0">
@@ -501,40 +447,31 @@
     <h1>An inheritance of grandeur</h1>
     <p>Celebrate where royalty once did. There are marble courtyards in candlelight, palaces mirrored in still lakes, and ramparts glowing with a thousand diyas. Here, your vows join centuries of ceremony, and every guest is received as royalty.</p>
   </section>
-  <div class="cat-plates"><div class="plate"><img src="assets/img/royal-1-m.jpg" srcset="assets/img/royal-1-m.jpg 800w, assets/img/royal-1.jpg 1600w" sizes="(max-width:640px) 100vw, 33vw" alt="A stage framed in a dome of flowers and light" loading="lazy" decoding="async"></div><div class="plate"><img src="assets/img/royal-2-m.jpg" srcset="assets/img/royal-2-m.jpg 800w, assets/img/royal-2.jpg 1600w" sizes="(max-width:640px) 100vw, 33vw" alt="A lit stage of gold arches on an evening lawn" loading="lazy" decoding="async"></div><div class="plate"><img src="assets/img/royal-3-m.jpg" srcset="assets/img/royal-3-m.jpg 800w, assets/img/royal-3.jpg 1600w" sizes="(max-width:640px) 100vw, 33vw" alt="A garden seat dressed in white flowers and palms" loading="lazy" decoding="async"></div></div>
   <section class="dests">
     <article class="dest" id="d-udaipur">
-      <!-- Suggested photo: The City Palace lit up across Lake Pichola at twilight -->
-      <div class="plate"><span class="tag">The City Palace lit up across Lake Pichola at twilight · photo to come</span></div>
       <div class="dest-body">
-        <h2 class="h2">Udaipur</h2>
+        <h3>Udaipur</h3>
         <p class="line">The city of lakes.</p>
         <p>Palaces float on still water, and Lake Pichola turns to gold at dusk.</p>
       </div>
     </article>
     <article class="dest" id="d-jodhpur">
-      <!-- Suggested photo: Mehrangarh Fort at golden hour, or the domes of Umaid Bhawan Palace -->
-      <div class="plate"><span class="tag">Mehrangarh Fort at golden hour, or the domes of Umaid Bhawan Palace · photo to come</span></div>
       <div class="dest-body">
-        <h2 class="h2">Jodhpur</h2>
+        <h3>Jodhpur</h3>
         <p class="line">The blue city.</p>
         <p>Grandeur on a monumental scale, beneath the gaze of Mehrangarh.</p>
       </div>
     </article>
     <article class="dest" id="d-jaipur">
-      <!-- Suggested photo: Amer Fort at twilight, or a baraat moving through a palace courtyard -->
-      <div class="plate"><span class="tag">Amer Fort at twilight, or a baraat moving through a palace courtyard · photo to come</span></div>
       <div class="dest-body">
-        <h2 class="h2">Jaipur</h2>
+        <h3>Jaipur</h3>
         <p class="line">The pink city.</p>
         <p>Courtyards in rose and gold, alive with celebration.</p>
       </div>
     </article>
     <article class="dest" id="d-vadodara">
-      <!-- Suggested photo: The façade of Laxmi Vilas Palace, or a reception on palace lawns -->
-      <div class="plate"><span class="tag">The façade of Laxmi Vilas Palace, or a reception on palace lawns · photo to come</span></div>
       <div class="dest-body">
-        <h2 class="h2">Vadodara</h2>
+        <h3>Vadodara</h3>
         <p class="line">Gujarat’s royal seat.</p>
         <p>Regal splendour, softened by the warmth of Gujarati hospitality.</p>
       </div>
@@ -550,31 +487,24 @@
     <h1>Where the horizon is the only backdrop</h1>
     <p>Sea air replaces chandeliers, and the sunset is your lighting design. Sangeets happen barefoot on warm sand, dinners are lit by lanterns at the water’s edge, and the pheras are taken as the sun slips into the sea. Here, celebration feels like escape.</p>
   </section>
-  <div class="cat-plates"><div class="plate"><img src="assets/img/coast-1-m.jpg" srcset="assets/img/coast-1-m.jpg 800w, assets/img/coast-1.jpg 1600w" sizes="(max-width:640px) 100vw, 33vw" alt="A blue stage and drapes beside a pool" loading="lazy" decoding="async"></div><div class="plate"><img src="assets/img/coast-2-m.jpg" srcset="assets/img/coast-2-m.jpg 800w, assets/img/coast-2.jpg 1600w" sizes="(max-width:640px) 100vw, 33vw" alt="Mist over still water at night, lights reflected" loading="lazy" decoding="async"></div><div class="plate"><img src="assets/img/coast-3-m.jpg" srcset="assets/img/coast-3-m.jpg 800w, assets/img/coast-3.jpg 1600w" sizes="(max-width:640px) 100vw, 33vw" alt="Open-air lounges under striped canopies" loading="lazy" decoding="async"></div></div>
   <section class="dests">
     <article class="dest" id="d-goa">
-      <!-- Suggested photo: A beachfront mandap with flowing drapes at sunset -->
-      <div class="plate"><span class="tag">A beachfront mandap with flowing drapes at sunset · photo to come</span></div>
       <div class="dest-body">
-        <h2 class="h2">Goa</h2>
+        <h3>Goa</h3>
         <p class="line">Sun, sand and celebration.</p>
         <p>Golden shores, Portuguese charm and nights that linger.</p>
       </div>
     </article>
     <article class="dest" id="d-diu">
-      <!-- Suggested photo: Diu Fort against the sea, or a quiet stretch of Nagoa beach -->
-      <div class="plate"><span class="tag">Diu Fort against the sea, or a quiet stretch of Nagoa beach · photo to come</span></div>
       <div class="dest-body">
-        <h2 class="h2">Diu</h2>
+        <h3>Diu</h3>
         <p class="line">The hidden coast.</p>
         <p>Secluded beaches and a seaside fort, intimate and untouched.</p>
       </div>
     </article>
     <article class="dest" id="d-kerala">
-      <!-- Suggested photo: A houseboat on the Kumarakom backwaters, or a lakeside mandap among coconut palms -->
-      <div class="plate"><span class="tag">A houseboat on the Kumarakom backwaters, or a lakeside mandap among coconut palms · photo to come</span></div>
       <div class="dest-body">
-        <h2 class="h2">Kerala</h2>
+        <h3>Kerala</h3>
         <p class="line">The backwaters.</p>
         <p>Palm-fringed lagoons and drifting houseboats, with time that moves at its own gentle pace.</p>
       </div>
@@ -590,40 +520,31 @@
     <h1>Vows that touch the soul</h1>
     <p>Some promises belong somewhere higher. There are snow-dusted peaks and air scented with pine, and ancient ghats where the Ganga has blessed unions for millennia. These celebrations are intimate and timeless, and deeply felt.</p>
   </section>
-  <div class="cat-plates"><div class="plate"><img src="assets/img/ghats-1-m.jpg" srcset="assets/img/ghats-1-m.jpg 800w, assets/img/ghats-1.jpg 1600w" sizes="(max-width:640px) 100vw, 33vw" alt="Temple spires lit gold at night" loading="lazy" decoding="async"></div><div class="plate"><img src="assets/img/ghats-2-m.jpg" srcset="assets/img/ghats-2-m.jpg 800w, assets/img/ghats-2.jpg 1600w" sizes="(max-width:640px) 100vw, 33vw" alt="A goddess mask lit by a ring of diyas" loading="lazy" decoding="async"></div><div class="plate"><img src="assets/img/ghats-3-m.jpg" srcset="assets/img/ghats-3-m.jpg 800w, assets/img/ghats-3.jpg 1600w" sizes="(max-width:640px) 100vw, 33vw" alt="Dancers before an Om on a candlelit stage" loading="lazy" decoding="async"></div></div>
   <section class="dests">
     <article class="dest" id="d-himalayas">
-      <!-- Suggested photo: A mandap on an open lawn against snow-capped peaks -->
-      <div class="plate"><span class="tag">A mandap on an open lawn against snow-capped peaks · photo to come</span></div>
       <div class="dest-body">
-        <h2 class="h2">The Himalayas</h2>
+        <h3>The Himalayas</h3>
         <p class="line">Among the peaks.</p>
         <p>Your pheras are framed by mountains and held in perfect stillness.</p>
       </div>
     </article>
     <article class="dest" id="d-mussoorie">
-      <!-- Suggested photo: A hillside venue wrapped in morning mist -->
-      <div class="plate"><span class="tag">A hillside venue wrapped in morning mist · photo to come</span></div>
       <div class="dest-body">
-        <h2 class="h2">Mussoorie</h2>
+        <h3>Mussoorie</h3>
         <p class="line">The queen of the hills.</p>
         <p>Colonial elegance and misty valleys, a celebration among the clouds.</p>
       </div>
     </article>
     <article class="dest" id="d-rishikesh">
-      <!-- Suggested photo: The ghats at dusk, or a riverside ceremony -->
-      <div class="plate"><span class="tag">The ghats at dusk, or a riverside ceremony · photo to come</span></div>
       <div class="dest-body">
-        <h2 class="h2">Rishikesh</h2>
+        <h3>Rishikesh</h3>
         <p class="line">By the holy river.</p>
         <p>The Ganga and the foothills, with a ceremony steeped in meaning.</p>
       </div>
     </article>
     <article class="dest" id="d-banaras">
-      <!-- Suggested photo: The Ganga aarti with diyas floating on the river at night -->
-      <div class="plate"><span class="tag">The Ganga aarti with diyas floating on the river at night · photo to come</span></div>
       <div class="dest-body">
-        <h2 class="h2">Banaras</h2>
+        <h3>Banaras</h3>
         <p class="line">The eternal city.</p>
         <p>Vows taken beside the Ganga, in the glow of the evening aarti.</p>
       </div>
@@ -757,25 +678,6 @@
 </div></div>
 
 
-<!-- ═════════ MEANING BEHIND THE MOMENT ═════════ -->
-<div class="view" id="v-meaning"><div class="wrap">
-  <section class="page-head">
-    <span class="label">Meaning behind the moment</span>
-    <h1>One promise, made in many ways</h1>
-  </section>
-  <section class="band" style="padding-top:0">
-    <div class="rites six">
-      <article><div class="plate"><img src="assets/img/rite-ponkhvu-m.jpg" srcset="assets/img/rite-ponkhvu-m.jpg 800w, assets/img/rite-ponkhvu.jpg 1600w" sizes="(max-width:640px) 100vw, 33vw" alt="A welcome tray with aarti, sweets and offerings" loading="lazy" decoding="async"></div><span class="label">Gujarati</span><h3>Ponkhvu</h3><p>Ponkhvu is the first welcome a Gujarati groom receives at the bride’s home. His mother-in-law greets him at the entrance with an aarti, sweets and a tilak, and then, to the delight of the guests, gently reaches for his nose in jest. Tradition reads the gesture as a reminder of the humility and gratitude with which he accepts her daughter, and the laughter it brings helps both families begin the celebration at ease.</p></article>
-      <article><div class="plate"><span class="tag">Chooda · photo to come</span></div><span class="label">Punjabi</span><h3>Chooda</h3><p>The chooda is a set of red and ivory bangles given to the bride by her maternal uncle and aunt. In many families the bangles are first blessed with milk and rosewater, then placed on her wrists shortly before the wedding. They carry the blessings of her mother’s family, with red traditionally signifying marital happiness and ivory signifying purity, and many brides continue to wear them for some time after the wedding.</p></article>
-      <article><div class="plate"><span class="tag">Toran · photo to come</span></div><span class="label">Rajasthani</span><h3>Toran</h3><p>When the groom arrives at the bride’s home, a decorated toran hangs above the entrance. In keeping with Rajasthani custom, he touches it with a neem stick or a sword, a gesture believed to keep the evil eye away. A well-loved legend tells of a demon in the form of a parrot that waited at a bride’s doorway until a prince defeated it, and the groom’s gesture recalls that story. The bride’s mother then welcomes him with an aarti and a tilak.</p></article>
-      <article><div class="plate"><span class="tag">Anand Karaj and Laavan · photo to come</span></div><span class="label">Sikh</span><h3>Anand Karaj and Laavan</h3><p>Anand Karaj, meaning blissful union, is solemnised in the presence of the Guru Granth Sahib, most often in a gurdwara. Four hymns, the laavan, are sung or read, and after each one the couple walk around the Guru Granth Sahib, with the bride holding the end of the groom’s scarf. Each hymn describes a stage in the soul’s journey toward the divine, so the four rounds mark both the union of two people and the path they take together in faith.</p></article>
-      <article><div class="plate"><span class="tag">Achu Michu · photo to come</span></div><span class="label">Parsi</span><h3>Achu Michu</h3><p>Achu Michu is a Parsi blessing that returns at several moments during the wedding. A married woman of the family circles a tray bearing a raw egg, betel nut, rice, coconut, dates and water around the bride or groom, in the belief that it wards off the evil eye. It is repeated when the couple arrive at the venue and again when they reach home, each time as a gesture of the family’s care and protection.</p></article>
-      <article><div class="plate"><span class="tag">Dhare Herdu · photo to come</span></div><span class="label">Kannada</span><h3>Dhare Herdu</h3><p>In a Kannada wedding, the bride’s parents bless the union through Dhare Herdu. The couple’s joined hands rest on a coconut and betel leaves, and the parents pour holy water over them as they entrust their daughter to the groom. The water sanctifies the moment, and the ritual holds the place that kanyadaan holds in many other Hindu weddings.</p></article>
-    </div>
-    <a class="link more" href="#enquire">Enquire now <span class="ar">→</span></a>
-  </section>
-</div></div>
-
 <!-- ═════════ OUR WORK ═════════ -->
 <div class="view" id="v-work"><div class="wrap">
   <section class="page-head">
@@ -845,17 +747,9 @@
   <section class="page-head">
     <span class="label">Gallery</span>
     <h1>Moments we’ve created</h1>
-    <p>Décor, rituals, families and venues. Photographs and films arrive with the first celebrations.</p>
+    <p>Venues, rituals and the families at the heart of them, from celebrations we’ve been honoured to bring to life.</p>
   </section>
   <section class="band" style="padding-top:0">
-    <div class="gfilter chips" role="group" aria-label="Filter the gallery">
-      <button type="button" aria-pressed="true" data-k="All">All</button>
-      <button type="button" aria-pressed="false" data-k="Décor">Décor</button>
-      <button type="button" aria-pressed="false" data-k="Rituals">Rituals</button>
-      <button type="button" aria-pressed="false" data-k="Families">Families</button>
-      <button type="button" aria-pressed="false" data-k="Venues">Venues</button>
-      <button type="button" aria-pressed="false" data-k="Films">Films</button>
-    </div>
     <div class="masonry" data-gallery id="galleryGrid"></div>
   </section>
 </div></div>
@@ -999,7 +893,7 @@
       <details><summary>Where might we celebrate?</summary><p>You could choose a palace in Rajasthan, the stillness of the Himalayas, the ghats of Banaras, Goa’s coastline, the backwaters of the South or the warmth of Gujarat. We’ll put together a shortlist for you and take you through each one on video.</p></details>
       <details><summary>How are our guests cared for?</summary><p>As though they were our own. Room blocks, a private arrival desk, transfers and a dedicated concierge mean every guest is looked after from the moment they land to the moment they leave.</p></details>
       <details><summary>Will every ritual be honoured?</summary><p>Always. We work alongside your pandit and families to choreograph each ceremony with care, from kankotri lekhan to vidaai, leaving room for your own personal touch.</p></details>
-      <details><summary>Can you plan celebrations beyond the wedding?</summary><p>Gladly. We plan the engagement, mehendi, haldi, sangeet and garba, the baraat and reception, and anniversaries, milestone birthdays and family reunions too. <a class="link" href="#occasions">Events &amp; occasions <span class="ar">→</span></a></p></details>
+      <details><summary>Can you plan celebrations beyond the wedding?</summary><p>Gladly. We plan the engagement, mehendi, haldi, sangeet and garba, the baraat and reception, and anniversaries, milestone birthdays and family reunions too.</p></details>
       <details><summary>And if something unexpected happens?</summary><p>It rarely reaches you. Our team plans ahead for every eventuality, so the day unfolds just as it should.</p></details>
       <details><summary>How do we begin?</summary><p>Simply share a few details through our <a href="#enquire" class="inl">enquiry form</a>. Your planner will be in touch personally to begin shaping your celebration.</p></details>
     </div>
@@ -1074,6 +968,6 @@
   <button class="lb-nav lb-next" id="lbNext" aria-label="Next">→</button>
 </div>
 
-<script src="assets/js/main.js?v=15"></script>
+<script src="assets/js/main.js?v=16"></script>
 </body>
 </html>
