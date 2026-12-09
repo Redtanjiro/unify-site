@@ -47,7 +47,7 @@ The envelope arrives; the visitor breaks the seal (or clicks, presses Enter or S
 - Reduced motion gets a 300 ms fade. **Skip** and footer **Open the invitation again** (`resetIntro()`) must keep working. Replay cancels only WAAPI animations, not CSS ones.
 
 ### Hero film, pocket and card
-- `.hero` is fixed full-screen and holds a **slideshow** of three `<video class="slide">` layers, one per destination category: `hero-royal` (Jal Mahal, Jaipur, at dusk), `hero-coast` (beach with thatched umbrellas; generic stock, Dwija said that's fine) and `hero-ghats` (green mountain ridges). Each is `assets/video/hero-NAME.mp4` (1600px, ~3 MB), `hero-NAME-m.mp4` (720px, ≤760px screens) and `hero-NAME-poster.jpg`. Slide 1 is `#vidA` (`data-clip="hero-royal"`, src set in JS); it is the film the intro card hands off to, so it must stay first. Slides 2 and 3 carry `data-src` and load when they first show. Sources (`../videos.mp4`, `../Untitled design.mp4`) are never committed. There is no ffmpeg on Neel's Mac: the v16 films were cut with a small AVFoundation (Swift) script, muted H.264, 30 fps, faststart.
+- `.hero` is fixed full-screen and holds a **slideshow** of three `<video class="slide">` layers, one per destination category: `hero-royal` (Jal Mahal, Jaipur, at dusk), `hero-coast` (beach with thatched umbrellas; generic stock, Dwija said that's fine) and `hero-ghats` (green mountain ridges). Each is `assets/video/hero-NAME.mp4` (1920px, 6–6.5 Mbps, 6.5–8.7 MB), `hero-NAME-m.mp4` (1280px, ~1.8 Mbps, ≤760px screens) and `hero-NAME-poster.jpg`. Slide 1 is `#vidA` (`data-clip="hero-royal"`, src set in JS); it is the film the intro card hands off to, so it must stay first. Slides 2 and 3 carry `data-src` and load when they first show. Sources (`../videos.mp4`, `../Untitled design.mp4`) are never committed. There is no ffmpeg on Neel's Mac: the films were cut (v16; re-encoded sharper in v18) with a small AVFoundation (Swift) script, muted H.264, 30 fps, faststart.
 - Crossfade is opacity only, 1.6 s, every 7 s (`showSlide()` / `runSlides()`); it pauses with the film once the pocket covers it, stops on inner pages, and never runs under reduced motion.
 - The UNIFY / EVENTS & EXPERIENCES wordmark (`.hw`) drifts to the bottom corners over 3.6 s.
 - `.sheet` is the ivory envelope pocket that scrolls up over the film, with the broken half-seal on its top edge. `.sheet-head` carries the main line and the "Enquire now →" link. Dipesh's alternative tagline sits in an HTML comment there (D4: not in use).
@@ -61,7 +61,7 @@ The envelope arrives; the visitor breaks the seal (or clicks, presses Enter or S
 - `route()` is called once at the **end** of `main.js`, after the panel and gallery code, because it calls `closePanel()` and `closeLb()`. Keep it last.
 
 ### Cache-busting
-CSS and JS are linked as `main.css?v=17` and `main.js?v=17`. **Bump both on every push that changes either.**
+CSS and JS are linked as `main.css?v=18` and `main.js?v=18`. **Bump both on every push that changes either.**
 
 ---
 
@@ -91,7 +91,7 @@ Tokens in `:root` in `main.css`. Use them; add no new colours or fonts.
 
 ## 4. Site map (what's on each page now)
 
-**Photos (v15, trimmed in v16 and v17).** The three `.cats` cards (home and `#destinations`) are 4K stills from the hero films (Jal Mahal, beach, mountains), cropped 4:5. Real Markcom event photos fill the six `.who-strip` plates and the behind-the-scenes plate (About), both plates of each Our work case study, and the 14 gallery tiles. The gallery was re-picked from all 162 originals on 8 Dec for light and composition only: no stage shows, crowds, name signs, flare or clutter, and nothing repeated elsewhere on the site. Each is an `<img>` inside the `.plate` (which keeps its ratio) with `srcset` of `NAME-m.jpg` (800px) and `NAME.jpg` (1600px), `loading="lazy"`. Files live in `assets/img/` and `assets/gallery/`, made by `tools/prep_images.py` from the originals in `../drive-download-20261207T100922Z-1-001/` (never commit the originals). Re-run the script to redo a crop; each job is `(source, ratio, vertical focus[, horizontal focus, zoom])`. **These are event photos, not place photos: never put one under a destination place name.** Two crops are zoomed to keep client-name welcome signs out of frame (`cat-coast`, `g14`); keep any future pick free of names on signs.
+**Photos (v15, trimmed in v16 and v17).** The three `.cats` cards (home and `#destinations`) are 4K stills from the hero films (Jal Mahal, beach, mountains), cropped 4:5. Real Markcom event photos fill the six `.who-strip` plates and the behind-the-scenes plate (About), both plates of each Our work case study, and the 13 gallery tiles (g04 removed in v18 at Neel's request). The gallery was re-picked from all 162 originals on 8 Dec for light and composition only: no stage shows, crowds, name signs, flare or clutter, and nothing repeated elsewhere on the site. Each is an `<img>` inside the `.plate` (which keeps its ratio) with `srcset` of `NAME-m.jpg` (800px) and `NAME.jpg` (1600px), `loading="lazy"`. Files live in `assets/img/` and `assets/gallery/`, made by `tools/prep_images.py` from the originals in `../drive-download-20261207T100922Z-1-001/` (never commit the originals). Re-run the script to redo a crop; each job is `(source, ratio, vertical focus[, horizontal focus, zoom])`. **These are event photos, not place photos: never put one under a destination place name.** Two crops are zoomed to keep client-name welcome signs out of frame (`cat-coast`, `g14`); keep any future pick free of names on signs.
 
 ### Home (`#v-home`), in the content doc's order
 1. **Sheet-head:** "Come home to say I do." + subline + "Enquire now →".
@@ -101,7 +101,7 @@ Tokens in `:root` in `main.css`. Use them; add no new colours or fonts.
    (The home Unify Standard teaser and What we do were removed in v16 and v14. On Services, `#standard` keeps only "One team, from first call to final farewell." and the "In writing" checklist; its paragraph and photo were removed in v17.)
 7. **Celebrate across India** (`.cats`): three category cards to `#royal`, `#coast`, `#ghats`; "See more →" fades in on hover and focus, always visible on touch. Then "A place of your own in mind?".
 8. **Quiz teaser** (`.quiz-teaser`) → `#quiz`.
-9. **Moments we've created** (`#homeGallery.strip.gal[data-gallery]`): all 14 tiles from `G` in a horizontal scroll strip with arrow buttons (`.strip-nav`) on desktop. Tiles still open the viewer.
+9. **Moments we've created** (`#homeGallery.strip.gal[data-gallery]`): all 13 tiles from `G` in a horizontal scroll strip with arrow buttons (`.strip-nav`) on desktop. Tiles still open the viewer.
 10. **In their words**: five `[Testimonial]` / `[Name, city]` placeholders in the same strip.
 11. **FAQs**: the first three, then "All questions →" `#faq`.
 12. **CTA band** (shared): "Let's plan it together." / "Enquire now →".
@@ -125,7 +125,7 @@ Its own page. Six questions (guests, month, setting, feel, roots, remember); res
 The doc's eight questions as `<details>`. "Can you plan celebrations beyond the wedding?" no longer links anywhere (Events & occasions was removed in v16). The Investment and Enquire FAQs stay where they are (D9).
 
 ### Gallery (`#v-gallery`)
-14 photos in a masonry grid built from the `G` array in `main.js`, the same 14 as the home strip. No filters and no films (v16, Dwija: 10–15 of the best, a mix of venues, people and rituals). Neel may yet prefer to drop this page; ask before removing it.
+13 photos in a masonry grid built from the `G` array in `main.js`, the same 13 as the home strip. No filters and no films (v16, Dwija: 10–15 of the best, a mix of venues, people and rituals). Neel may yet prefer to drop this page; ask before removing it.
 
 ### How we work (`#v-process`)
 The doc's six stages, the twelve-month timeline, "Everything in one place.", the service standards row (kept; "Updates by message and video"), and a "Let's plan together." close.

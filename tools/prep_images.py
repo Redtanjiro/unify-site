@@ -19,7 +19,7 @@ JOBS = {
  'assets/img/work-3a': ('_MG_8197.JPG', 4/3, .5), 'assets/img/work-3b': ('_MG_8040.JPG', 4/5, .5),
  # gallery (tall 3/4, wide 4/3): the 14 strongest frames, picked 8 Dec for light and composition, no name signs, none repeated elsewhere on the site
  'assets/gallery/g01': ('C0363T01.JPG', 3/4, .5),  'assets/gallery/g02': ('RKB01938.jpg', 4/3, .5),
- 'assets/gallery/g03': ('C0385T01.JPG', 3/4, .5),  'assets/gallery/g04': ('MVM04849.jpg', 4/3, .5, .6),
+ 'assets/gallery/g03': ('C0385T01.JPG', 3/4, .5),
  'assets/gallery/g05': ('GNS01351.jpg', 3/4, .45), 'assets/gallery/g06': ('RKB02287.jpg', 4/3, .5),
  'assets/gallery/g07': ('_MG_9011.JPG', 4/3, .5),  'assets/gallery/g08': ('C0365T01.JPG', 3/4, .4),
  'assets/gallery/g09': ('IMG_2161.JPG', 4/3, .5),  'assets/gallery/g10': ('_MG_9209.JPG', 3/4, .5),

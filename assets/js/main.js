@@ -218,7 +218,6 @@ const G = [
   ['tall','Under falling petals','assets/gallery/g01','A bride in red walks through a shower of petals'],
   ['wide','A poolside evening','assets/gallery/g02','Sparklers and drifting smoke along a pool, mirrored in the water at night'],
   ['tall','Pheras by the sacred fire','assets/gallery/g03','The couple seated at the sacred fire during the pheras'],
-  ['wide','Mehendi in the garden','assets/gallery/g04','A woman smiles up from her mehendi, with green leaves behind her'],
   ['tall','Jasmine and colour','assets/gallery/g05','A woman in pink and yellow holds strands of white flowers at night'],
   ['wide','Vows beneath a chandelier canopy','assets/gallery/g06','The couple face each other beneath a canopy of crystal strands and red flowers'],
   ['wide','A ceiling of white flowers','assets/gallery/g07','Strands of white flowers hung across an open courtyard'],

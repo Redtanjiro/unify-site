@@ -43,10 +43,10 @@ unify-site/
 │   ├── css/main.css        All styles; design tokens at the top in :root
 │   ├── js/main.js          Invitation, hero slideshow, scroll, routing, menu, Enquire panel, gallery + strips + viewer, counters, quiz, forms
 │   ├── video/
-│   │   ├── hero-royal.mp4        Slide 1: Jal Mahal, Jaipur, at dusk · 1600px, H.264, no audio, ~3.2 MB, loops
-│   │   ├── hero-coast.mp4        Slide 2: beach with thatched umbrellas · ~2.6 MB
-│   │   ├── hero-ghats.mp4        Slide 3: green mountain ridges · ~3.1 MB
-│   │   └── hero-*-m.mp4, hero-*-poster.jpg   720px phone versions (~0.5 MB) and first frames
+│   │   ├── hero-royal.mp4        Slide 1: Jal Mahal, Jaipur, at dusk · 1920px (1080p), H.264, no audio, ~8.7 MB, loops
+│   │   ├── hero-coast.mp4        Slide 2: beach with thatched umbrellas · ~6.5 MB
+│   │   ├── hero-ghats.mp4        Slide 3: green mountain ridges · ~7.9 MB
+│   │   └── hero-*-m.mp4, hero-*-poster.jpg   1280px (720p) phone versions (~2–2.6 MB) and first frames
 │   └── logo/               Monogram (ink + ivory) and lockup SVGs
 ├── CLAUDE.md               Handoff brief: positioning, rules, section-by-section content
 ├── .gitignore
@@ -100,7 +100,7 @@ Hash routing, all in one file (`views` in `main.js`): `#home`, `#about`, `#servi
 
 **Destinations**: `#destinations` is an overview of three categories, each with its own page: Royal & Heritage (`#royal`: Udaipur, Jodhpur, Jaipur, Vadodara), Sand & Still Waters (`#coast`: Goa, Diu, Kerala) and Mountains & Sacred Ghats (`#ghats`: The Himalayas, Mussoorie, Rishikesh, Banaras). Each category page lists its places as short text (name, tagline, one line), with no photos.
 
-**Gallery** (`#gallery`): 14 photos from the `G` array in `main.js`, no filters. Home shows the same 14 in a horizontal strip. Any tile opens the fullscreen viewer (arrows, swipe, Esc).
+**Gallery** (`#gallery`): 13 photos from the `G` array in `main.js`, no filters. Home shows the same 13 in a horizontal strip. Any tile opens the fullscreen viewer (arrows, swipe, Esc).
 
 **Enquire tab**: a maroon tab on the right edge (bottom-right on phones) appears once you scroll past the film, on every page except Enquire. It opens a side panel with a short form.
 
@@ -146,11 +146,11 @@ No ffmpeg is needed: `tools/hero_video.swift` uses macOS's AVFoundation (usage a
 
 ```bash
 swiftc -O tools/hero_video.swift -o /tmp/hv
-/tmp/hv encode source.mp4 START END 1600 2400000 assets/video/hero-NAME.mp4
-/tmp/hv encode source.mp4 START END 720 420000 assets/video/hero-NAME-m.mp4
-/tmp/hv still source.mp4 START 1600 assets/video/hero-NAME-poster.jpg 0.5
+/tmp/hv encode source.mp4 START END 1920 6000000 assets/video/hero-NAME.mp4
+/tmp/hv encode source.mp4 START END 1280 1800000 assets/video/hero-NAME-m.mp4
+/tmp/hv still source.mp4 START 1920 assets/video/hero-NAME-poster.jpg 0.6
 ```
-With ffmpeg, the equivalent is `-an -vf "scale=1600:-2,fps=30" -c:v libx264 -crf 26 -pix_fmt yuv420p -movflags +faststart`. Aim for under 3.5 MB per wide film. `-an` strips audio and `+faststart` lets it start playing before it has fully downloaded.
+With ffmpeg, the equivalent is `-an -vf "scale=1920:-2,fps=30" -c:v libx264 -crf 21 -pix_fmt yuv420p -movflags +faststart`. Aim for under 9 MB per wide film (v18 raised quality from 1600px at ~2.4 Mbps). `-an` strips audio and `+faststart` lets it start playing before it has fully downloaded.
 
 ## Deploy
 
