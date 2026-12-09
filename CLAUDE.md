@@ -39,18 +39,21 @@ python3 -m http.server 8000   # → http://localhost:8000
 
 ## 2. Don't break these
 
-### Opening invitation (`#intro`, `open()`, `foldFlap()`, `pull()` in `main.js`)
-The envelope arrives; the visitor breaks the seal (or clicks, presses Enter or Space, or waits 9 s); the flap folds back; the card is pulled out and up in **one continuous motion** into the hero film.
-- **No 3D on the flap.** It's a flat `scaleY(1 → -1)` with the face swapped edge-on. `rotateX` slices through the card and flickers.
-- **The pull is one Web Animation**: 60 keyframes from one sine in-out curve, 3000 ms. Don't drive it with `requestAnimationFrame`, and don't split it into "rise, then grow". That made the stutter and "pop" Neel rejected.
-- Growth eases in from zero (`Math.pow(ss(.08,1,p),1.35)`) while the card's top edge travels to `y = 0`, `transform-origin: 50% 0`.
-- Reduced motion gets a 300 ms fade. **Skip** and footer **Open the invitation again** (`resetIntro()`) must keep working. Replay cancels only WAAPI animations, not CSS ones.
+### Opening invitation (`#intro`, `cam()`, `open()`, `arrive()` in `main.js`)
+The envelope arrives on a sunlit table; the visitor opens it (click anywhere, Enter, Space, or after 9 s); the flap swings back with the wax seal still on it; **one camera move** follows the card out of the envelope until the card is the screen. 3.75 s.
+- **The card is `.hero` itself**, scaled down into the envelope. There is no copy, no poster and no crossfade at the end. `.film` inside it carries the opposite scale, so the film only crops and never stretches.
+- **`.intro` must not become a stacking context** (no transform, opacity, filter or z-index on it). `.hero` sits between its layers: table 96, envelope back 97, `.hero` 98, envelope front 99, controls 100 to 101.
+- **Every moving part is a function of time**, sampled 60 times a second into one Web Animation per element, transform and opacity only. Don't drive the opening with `requestAnimationFrame`, and don't split it into "rise, then grow". Flap, lift and zoom overlap on purpose: no pauses, no pop.
+- **The envelope is never transparent.** It leaves the frame; it doesn't fade.
+- **The flap is two faces**, each with its own `perspective()` and `backface-visibility:hidden`. Never add `preserve-3d`: that is what made the old 3D flap slice through the card.
+- The artwork in `assets/intro/` is baked (paper, lining, wax). `.env` is drawn at 900px and scaled.
+- Reduced motion gets a 300 ms fade. **Skip** (also mid-opening), deep links and footer **Open the invitation again** (`resetIntro()`) must keep working.
 
 ### Hero film, pocket and card
 - `.hero` is fixed full-screen and holds a **slideshow** of three `<video class="slide">` layers, one per destination category: `hero-royal` (Jal Mahal, Jaipur, at dusk), `hero-coast` (beach with thatched umbrellas; generic stock, Dwija said that's fine) and `hero-ghats` (green mountain ridges). Each is `assets/video/hero-NAME.mp4` (1920px, 6–6.5 Mbps, 6.5–8.7 MB), `hero-NAME-m.mp4` (1280px, ~1.8 Mbps, ≤760px screens) and `hero-NAME-poster.jpg`. Slide 1 is `#vidA` (`data-clip="hero-royal"`, src set in JS); it is the film the intro card hands off to, so it must stay first. Slides 2 and 3 carry `data-src` and load when they first show. Sources (`../videos.mp4`, `../Untitled design.mp4`) are never committed. There is no ffmpeg on Neel's Mac: the films were cut (v16; re-encoded sharper in v18) with a small AVFoundation (Swift) script, muted H.264, 30 fps, faststart.
 - Crossfade is opacity only, 1.6 s, every 7 s (`showSlide()` / `runSlides()`); it pauses with the film once the pocket covers it, stops on inner pages, and never runs under reduced motion.
 - The UNIFY / EVENTS & EXPERIENCES wordmark (`.hw`) drifts to the bottom corners over 3.6 s.
-- `.sheet` is the ivory envelope pocket that scrolls up over the film, with the broken half-seal on its top edge. `.sheet-head` carries the main line and the "Enquire now →" link. Dipesh's alternative tagline sits in an HTML comment there (D4: not in use).
+- `.sheet` is the ivory envelope pocket that scrolls up over the film, with the lower half of the wax seal (`.wax.sheet-seal`) on its top edge. `.sheet-head` carries the main line and the "Enquire now →" link. Dipesh's alternative tagline sits in an HTML comment there (D4: not in use).
 - `.invite` is the white card that holds **all page content**. It rises faster than the pocket for the first screen (`--lift` in `onScroll()`).
 - **All new sections go inside `.invite`, inside the right `.view`.**
 
@@ -61,7 +64,7 @@ The envelope arrives; the visitor breaks the seal (or clicks, presses Enter or S
 - `route()` is called once at the **end** of `main.js`, after the panel and gallery code, because it calls `closePanel()` and `closeLb()`. Keep it last.
 
 ### Cache-busting
-CSS and JS are linked as `main.css?v=18` and `main.js?v=18`. **Bump both on every push that changes either.**
+CSS and JS are linked as `main.css?v=19` and `main.js?v=19`. **Bump both on every push that changes either.**
 
 ---
 
@@ -81,7 +84,7 @@ Tokens in `:root` in `main.css`. Use them; add no new colours or fonts.
 | `--fg` `--muted` `--line` | `#3A2226` `#7C6662` `#E4D8D0` | Body, secondary, hairlines. **Open:** should become the guideline neutrals Ink `#1E1E1E`, Body `#5E554D`, Label `#6B625A`, Hairline `#DCCFB8` |
 
 - **Type:** Noto Serif Display for headings and big numbers (200, 300, 400), Noto Serif for body. No sans-serif. Small uppercase labels are `.label` (11px, 0.22em).
-- **Look:** a printed invitation. Flat, square corners, hairline rules, wide margins, an eyebrow `.label` above every headline. No shadows except the pocket, card and quiz gate. No gradients except the dark fade on photos.
+- **Look:** a printed invitation. Flat, square corners, hairline rules, wide margins, an eyebrow `.label` above every headline. No shadows except the opening, the pocket, card and quiz gate. No gradients except the dark fade on photos.
 - **Actions** are `.link` (uppercase text + `→`, underline on hover), never filled buttons. The one exception is the floating Enquire tab (maroon ground, gold inset hairline), which Neel asked to be always visible. It sits on the right edge on desktop and bottom-right on phones.
 - **Spark:** `.spark` is the logo's four-point star drawn with `clip-path`, used in place of icons.
 - **Breakpoints:** 860px and 640px. The page must never scroll sideways at 375px.

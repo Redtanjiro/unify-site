@@ -1,7 +1,7 @@
 (()=>{
 const $ = id => document.getElementById(id);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const intro = $('intro'), card = $('card'), nav = $('nav');
+const intro = $('intro'), hero = $('hero'), nav = $('nav');
 const wait = ms => new Promise(r => setTimeout(r, ms));
 
 /* Monogram: load the logo file once and inline it so it can take any brand colour (gold on the seal, ivory on film, maroon on paper) */
@@ -46,86 +46,127 @@ function runSlides(on){
 }
 const heroPlay = on => { const v = slides[si]; if (v.tagName === 'VIDEO') { if (on) { if (v.paused) playV(v); } else if (!v.paused) v.pause(); } runSlides(on); };
 
-/* ── Invitation sequence ── */
-let opening = false;
+/* ── Invitation sequence ──
+   One camera move. Every moving part is a pure function of time, sampled 60 times a second into one Web Animation per element
+   (transform and opacity only), so it runs off the main thread and nothing can drift out of step.
+   The card is .hero itself, scaled down into the envelope, so there is no swap when it fills the screen. */
+const OPEN = 3.75;                                   // seconds, click to landed
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a, b, t) => a + (b - a)*t;
+const io = (a, b, t) => (1 - Math.cos(Math.PI*clamp((t - a)/(b - a))))/2;                  // sine in-out between a and b seconds
+const bez = (x1, y1, x2, y2) => x => { if (x <= 0 || x >= 1) return clamp(x); let l = 0, h = 1, u = x;
+  for (let i = 0; i < 24; i++){ 3*u*(1-u)**2*x1 + 3*u*u*(1-u)*x2 + u**3 < x ? l = u : h = u; u = (l + h)/2; } return 3*u*(1-u)**2*y1 + 3*u*u*(1-u)*y2 + u**3; };
+const settle = bez(.45, 0, .15, 1), soft = (a, b, t) => settle(clamp((t - a)/(b - a)));    // same, with a longer tail
+const sin = d => Math.sin(d*Math.PI/180), px = v => v.toFixed(2) + 'px';
+const envB = $('envB'), envF = $('envF'), film = $('film'), hint = $('hint');
+let W, H, ew, opening = false, autoT, anims = [], run = 0, flapA = 0, flapT = 0;
+
+/* flap angle (0 closed, 180 open) drives both faces, their shading and the shadow the flap throws */
+const fold = a => `perspective(2300px) rotateX(${a.toFixed(3)}deg)`;
+const flapTracks = A => [
+  [$('flapOut'), t => ({transform:fold(A(t))})],
+  [$('flapIn'), t => ({transform:fold(A(t) - 180)})],
+  [$('flapOut').firstElementChild, t => ({opacity:.34*sin(Math.min(A(t), 90))})],
+  [$('flapIn').firstElementChild, t => ({opacity:.5*sin(Math.max(A(t), 90))})],
+  [$('flapCast'), t => { const a = Math.min(A(t), 90); return {transform:`translateY(${px(5 + sin(a)*26)}) scaleY(${(1 - .55*(1 - Math.cos(a*Math.PI/180))).toFixed(4)})`, opacity:.34*(1 - sin(a))**.8}; }]
+];
+
+/* the camera. Units are envelope widths; y = 0 is the envelope's top edge */
+function cam(t){
+  const CW = .91, CH = .60, mid = .05 + CH/2;                                   // the card inside the envelope
+  const K = Math.sqrt(W/CW/ew * H/CH/ew);                                       // zoom at which the card is the screen
+  const lift = Math.max(.74, mid + H/2/(K*ew) + .06);                           // far enough that the envelope leaves the frame
+  const up = soft(.72, 3.35, t), z = io(1.02, 3.7, t), u = Math.exp(Math.log(K)*z)*ew;
+  const y = mix(mix(.35 + H*.045/ew, .13, io(.05, 1.25, t)), mid - lift, soft(.95, 3.7, t));
+  const w = mix(CW, W/(K*ew), z)*u, h = mix(CH, H/(K*ew), z)*u;
+  return {env:`translate(${px(W/2 - u/2)},${px(H/2 - y*u)}) scale(${(u/900).toFixed(5)})`, x:W/2 - w/2, y:H/2 + (mid - lift*up - y)*u - h/2, sx:w/W, sy:h/H};
+}
+function place(){                                    // the still frame before opening
+  W = hero.offsetWidth; H = hero.offsetHeight; ew = Math.min(580, W*.82, H*.69);
+  envB.style.transform = envF.style.transform = cam(0).env;
+  hint.style.top = px(H*.455 + ew*.35 + Math.min(44, H*.05));
+  flapTracks(() => flapA).forEach(([el, f]) => Object.assign(el.style, f(0)));
+}
+function arrive(){
+  place(); intro.classList.add('ready');
+  if (reduce) return;
+  [[envB, 46, 0], [envF, 46, 0], [hint, 10, 500]].forEach(([el, y, delay]) =>
+    el.animate([{opacity:0, translate:`0 ${y}px`}, {opacity:1, translate:'0 0'}], {duration:1500, delay, easing:'cubic-bezier(.16,.84,.3,1)', fill:'backwards'}));
+}
 function enter(){
+  run++; clearTimeout(autoT); opening = true;
   intro.classList.add('gone');
-  document.body.classList.add('entered');
+  document.body.classList.add('entered'); document.body.classList.remove('opening');
+  anims.forEach(a => a.cancel()); anims = [];
   document.documentElement.style.overflow = '';
   onScroll();
+  if (page !== 'home') vids[0].pause();
 }
 async function open(){
   if (opening) return; opening = true;
   clearTimeout(autoT);
-  playClip(0);
-  if (reduce){ intro.style.transition='opacity .3s'; intro.style.opacity='0'; await wait(300); enter(); return; }
-  intro.classList.add('open');                  // seal splits, hint fades
-  await foldFlap();                              // flap folds up and back
-  await pull();                                  // card slides out and keeps rising until it is the screen
-  const f = intro.animate([{opacity:1},{opacity:0}], {duration:450, easing:'ease-out', fill:'forwards'});
-  await f.finished;
+  if (!intro.classList.contains('ready')) arrive();
+  intro.getAnimations({subtree:true}).forEach(a => { if (!(a instanceof CSSTransition)) a.finish(); });
+  playClip(0); place();
+  const id = ++run;
+  if (reduce){
+    anims = [...intro.children].map(el => el.animate([{opacity:getComputedStyle(el).opacity}, {opacity:0}], {duration:300, fill:'forwards'}));
+    await wait(300); if (id === run) enter(); return;
+  }
+  const a0 = flapA, N = Math.round(OPEN*60), fade = t => ({opacity:1 - io(0, .4, t)});
+  const tracks = [
+    ...flapTracks(t => mix(a0, 180, io(0, 1.4, t))),
+    [hint, fade], [$('skip'), fade],
+    [envB, t => ({transform:cam(t).env})],
+    [envF, t => ({transform:cam(t).env})],
+    [hero, t => { const c = cam(t); return {transform:`translate(${px(c.x)},${px(c.y)}) scale(${c.sx.toFixed(5)},${c.sy.toFixed(5)})`}; }],
+    [film, t => { const c = cam(t), m = Math.max(c.sx, c.sy); return {transform:`scale(${(m/c.sx).toFixed(5)},${(m/c.sy).toFixed(5)})`}; }]   // undoes the card's squash, so the film only crops
+  ];
+  anims = tracks.map(([el, f]) => el.animate(Array.from({length:N + 1}, (_, i) => ({offset:i/N, ...f(i/N*OPEN)})), {duration:OPEN*1000, fill:'both'}));
+  document.body.classList.add('opening');
+  try { await Promise.all(anims.map(a => a.finished)); } catch { return; }       // cancelled by Skip or a resize
+  if (id !== run) return;
+  if (page !== 'home'){                              // arrived on a deep link: the film gives way to that page
+    intro.classList.add('gone');
+    const f = hero.animate([{opacity:1}, {opacity:0}], {duration:450, easing:'ease-out', fill:'forwards'}); anims.push(f);
+    try { await f.finished; } catch { return; }
+    if (id !== run) return;
+  }
   enter();
 }
-const ease = t => -(Math.cos(Math.PI*t) - 1)/2;   // gentle sine in-out: no sudden burst mid-pull
-const ss = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a)/(b - a))); return t*t*(3 - 2*t); };
-const SEAL_OPEN = 'translate(-50%,-38%) rotate(-8deg)';
-
-/* The flap folds flat over its top edge (no 3D, so nothing slices through the card).
-   Outside face shows until it is edge-on, then the inside of the flap. Resolves just before the fold lands so the pull overlaps it. */
-function foldFlap(){
-  const flap = $('flap'), FD = 820, opt = {duration:FD, easing:'cubic-bezier(.5,0,.25,1)', fill:'forwards'};
-  flap.animate([{transform:'scaleY(1)'},{transform:'scaleY(-1)'}], opt);
-  const out = [{opacity:1},{opacity:1, offset:.5},{opacity:0, offset:.501},{opacity:0}];
-  const inn = [{opacity:0},{opacity:0, offset:.5},{opacity:1, offset:.501},{opacity:1}];
-  flap.querySelectorAll('.flap-face,.flap-line,.seal-top').forEach(el => el.animate(out, opt));
-  flap.querySelector('.flap-in').animate(inn, opt);
-  return wait(FD - 120).then(() => { flap.style.zIndex = 1; });
-}
-
-/* One unbroken motion, sampled from a single curve: the card's top edge travels steadily to the top of the screen
-   while the envelope sinks and fades; growth eases in from zero, so there is no second "pop". */
-function pull(){
-  const r = card.getBoundingClientRect();
-  const s = Math.max(innerWidth / r.width, innerHeight / r.height) * 1.03;
-  const dx = innerWidth/2 - (r.left + r.width/2), ty = -r.top;
-  card.style.zIndex = 2;
-  const D = 3000, N = 60;
-  const K = {card:[], inner:[], front:[], back:[], flap:[], seal:[]};
-  for (let i = 0; i <= N; i++){
-    const t = i/N, p = ease(t), g = Math.pow(ss(.08, 1, p), 1.35), drop = ss(.06, .55, p), o = +(1 - drop).toFixed(4), y = (drop*34).toFixed(2);
-    K.card.push({offset:t, transform:`translate(${(dx*g).toFixed(2)}px,${(ty*p).toFixed(2)}px) scale(${(1 + (s - 1)*g).toFixed(4)})`});
-    K.inner.push({offset:t, opacity:+(1 - ss(.22, .55, p)).toFixed(4)});
-    K.front.push({offset:t, opacity:o, transform:`translateY(${y}%)`});
-    K.back.push({offset:t, opacity:o, transform:`translateY(${y}%)`});
-    K.flap.push({offset:t, opacity:o, transform:`translateY(${(drop*60).toFixed(2)}%) scaleY(-1)`});
-    K.seal.push({offset:t, opacity:o, transform:`${SEAL_OPEN} translateY(${(drop*140).toFixed(2)}%)`});
-  }
-  const opt = {duration:D, fill:'forwards'};
-  const q = sel => intro.querySelector(sel);
-  q('.env-front').animate(K.front, opt);
-  q('.env-back').animate(K.back, opt);
-  $('flap').animate(K.flap, opt);
-  q('.seal-bot').animate(K.seal, opt);
-  q('.card-inner').animate(K.inner, opt);
-  return card.animate(K.card, opt).finished;
-}
 function resetIntro(){
-  intro.getAnimations({subtree:true}).forEach(a => { if (!(window.CSSAnimation && a instanceof CSSAnimation)) a.cancel(); });
-  intro.className = 'intro'; intro.removeAttribute('style'); card.removeAttribute('style'); $('flap').removeAttribute('style');
-  opening = false; document.documentElement.style.overflow = 'hidden';
+  run++; anims.forEach(a => a.cancel()); anims = [];
+  intro.className = 'intro'; opening = false; flapA = flapT = 0;
+  document.documentElement.style.overflow = 'hidden';
   runSlides(false); showSlide(0);
-  document.body.classList.remove('entered');
+  document.body.classList.remove('entered', 'opening');
   location.hash = '#home'; scrollTo(0,0);
-  autoT = setTimeout(open, 9000);
+  arrive(); $('introOpen').focus({preventScroll:true});
+  clearTimeout(autoT); autoT = setTimeout(open, 9000);
 }
-$('sealBtn').addEventListener('click', open);
-$('env').addEventListener('click', open);
-$('skip').addEventListener('click', ()=>{ clearTimeout(autoT); opening = true; playClip(0); enter(); });
-addEventListener('keydown', e=>{ if (!intro.classList.contains('gone') && (e.key==='Enter' || e.key===' ')) { e.preventDefault(); open(); } });
+/* the flap lifts a little under the mouse */
+let lifting = 0;
+function liftFlap(){
+  lifting = 0; if (opening) return;
+  flapA += (flapT - flapA)*.09; if (Math.abs(flapT - flapA) < .02) flapA = flapT;
+  flapTracks(() => flapA).forEach(([el, f]) => Object.assign(el.style, f(0)));
+  if (flapA !== flapT) lifting = requestAnimationFrame(liftFlap);
+}
+const btn = $('introOpen');
+const aim = a => { if (reduce || a === flapT) return; flapT = a; if (!lifting) lifting = requestAnimationFrame(liftFlap); };
+btn.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') aim(Math.abs(e.clientX - W/2) < ew/2 && Math.abs(e.clientY - H*.455) < ew*.35 ? 13 : 0); });
+btn.addEventListener('pointerleave', () => aim(0));
+btn.addEventListener('pointerdown', () => intro.classList.add('press'));
+addEventListener('pointerup', () => intro.classList.remove('press'));
+btn.addEventListener('click', open);
+$('skip').addEventListener('click', () => { playClip(0); enter(); });
+addEventListener('keydown', e => { if (!intro.classList.contains('gone') && e.target !== $('skip') && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(); } });
+addEventListener('resize', () => { if (intro.classList.contains('gone')) return; if (opening) { if (Math.abs(document.documentElement.clientWidth - W) > 1) enter(); } else place(); });
 $('replay').addEventListener('click', resetIntro);
 
-let autoT;
 document.documentElement.style.overflow = 'hidden'; autoT = setTimeout(open, 9000);
+/* wait for the artwork (2.5 s at most), so the envelope never pops in piece by piece */
+Promise.race([wait(2500), Promise.all(['table','back','pocket','flap','liner','seal'].map(n => { const i = new Image(); i.src = `assets/intro/${n}.webp`; return i.decode().catch(() => {}); }))])
+  .then(() => { if (!opening && !intro.classList.contains('ready')) arrive(); });
 
 /* ── Header: clear over the film, solid on paper ── */
 const views = ['home','about','services','destinations','royal','coast','ghats','quiz','process','work','gallery','investment','enquire','faq','terms'];

@@ -7,36 +7,36 @@
 <meta name="description" content="Come home to say I do. Destination weddings in India, planned for couples who live everywhere else. One team in India, backed by 25 years of Markcom.">
 <link rel="icon" href="assets/logo/unify-monogram.svg?v=10" type="image/svg+xml">
 <link rel="preload" href="assets/video/hero-royal-poster.jpg" as="image">
+<link rel="preload" href="assets/intro/table.webp" as="image">
+<link rel="preload" href="assets/intro/pocket.webp" as="image">
+<link rel="preload" href="assets/intro/flap.webp" as="image">
+<link rel="preload" href="assets/intro/seal.webp" as="image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wght@0,200;0,300;0,400;1,300&family=Noto+Serif:wght@300;400&display=swap">
-<link rel="stylesheet" href="assets/css/main.css?v=18">
+<link rel="stylesheet" href="assets/css/main.css?v=19">
 </head>
 <body>
-<!-- Invitation -->
+<!-- Invitation. #intro has no box of its own: its layers sit above and below .hero, because the card inside the envelope IS the hero film (see main.css) -->
 <div class="intro" id="intro" role="dialog" aria-label="Unify invitation">
-  <button class="skip" id="skip">Skip</button>
-  <div class="stage">
-    <div class="env" id="env">
-      <div class="env-back"></div>
-      <div class="card" id="card"><div class="card-inner"><i class="mono"></i><span>UNIFY</span></div></div>
-      <div class="env-front">
-        <svg viewBox="0 0 100 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 L50 37.8 L100 70" fill="none" stroke="rgba(110,31,42,.10)" stroke-width=".25" vector-effect="non-scaling-stroke"/></svg>
-      </div>
-      <div class="flap" id="flap">
-        <div class="flap-face"></div>
-        <svg class="flap-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L50 100 L100 0" fill="none" stroke="rgba(110,31,42,.22)" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M6 3 L50 91 L94 3" fill="none" stroke="rgba(201,154,74,.55)" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>
-        <div class="flap-in"></div>
-        <div class="seal seal-top"><i class="mono"></i></div>
-      </div>
-      <div class="seal seal-bot"><i class="mono"></i></div>
-      <button class="seal-btn" id="sealBtn" aria-label="Break the seal and open the invitation"></button>
-    </div>
-    <div class="hint" id="hint">
-      <span class="label">You are invited</span>
-      <small>Break the seal to enter</small>
-    </div>
+  <div class="i-table"></div>
+  <div class="env env-b" id="envB">
+    <div class="env-shadow"></div>
+    <div class="flap flap-in" id="flapIn"><i></i></div>
+    <div class="env-back"></div>
   </div>
+  <!-- .hero sits here in the stack until the visitor is in -->
+  <div class="env env-f" id="envF">
+    <div class="env-pocket"></div>
+    <div class="flap-cast"><i id="flapCast"></i></div>
+    <div class="flap flap-out" id="flapOut"><i></i><div class="wax"></div></div>
+  </div>
+  <div class="hint" id="hint">
+    <span class="label">You are invited</span>
+    <small>Open the envelope</small>
+  </div>
+  <button class="i-open" id="introOpen" aria-label="Open the envelope"></button>
+  <button class="skip" id="skip">Skip</button>
 </div>
 
 <header class="nav" id="nav">
@@ -74,15 +74,17 @@
 <section class="hero" id="hero">
   <!-- Three slides, one per destination category. main.js sets each src: hero-NAME.mp4 (1600px) on wide screens, hero-NAME-m.mp4 (720px) on phones.
        Slide 1 (#vidA, Jal Mahal) is the film the invitation card hands off to; slides 2 and 3 load when they first show. -->
+  <div class="film" id="film">
   <video id="vidA" class="slide" muted playsinline loop preload="auto" poster="assets/video/hero-royal-poster.jpg" data-clip="hero-royal" data-label="Royal &amp; Heritage"></video>
   <video class="slide" muted playsinline loop preload="none" poster="assets/video/hero-coast-poster.jpg" data-src="hero-coast" data-label="Sand &amp; Still Waters"></video>
   <video class="slide" muted playsinline loop preload="none" poster="assets/video/hero-ghats-poster.jpg" data-src="hero-ghats" data-label="Mountains &amp; Sacred Ghats"></video>
+  </div>
   <h1 class="hw hw-l">Unify</h1>
   <p class="hw hw-r">Events &amp; Experiences</p>
 </section>
 
 <div class="sheet" id="sheet">
-<div class="seal sheet-seal" aria-hidden="true"><i class="mono"></i></div>
+<div class="wax sheet-seal" aria-hidden="true"></div>
 <div class="sheet-head">
   <span class="label">Destination weddings in India</span>
   <h2>Come home to say I&nbsp;do.</h2>
@@ -962,6 +964,6 @@
   <button class="lb-nav lb-next" id="lbNext" aria-label="Next">→</button>
 </div>
 
-<script src="assets/js/main.js?v=18"></script>
+<script src="assets/js/main.js?v=19"></script>
 </body>
 </html>

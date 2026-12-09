@@ -2,7 +2,7 @@
 html,body{margin:0}
 img{max-width:100%}
 [hidden]{display:none!important}
-/* Layout: opening = an Indian wedding invitation (envelope, wax seal); the card is pulled out and up in one motion and becomes the venue film.
+/* Layout: opening = an Indian wedding invitation (envelope, wax seal); one camera move follows the card out of the envelope, and the card is the venue film.
    The film stays fixed; the rest of the site is the envelope pocket sliding up over it, with the white invitation card rising inside. */
 :root{
   color-scheme:light;
@@ -39,58 +39,49 @@ a{color:inherit;text-decoration:none}
 .mono svg path,.mono svg polygon,.mono svg circle,.mono svg ellipse{fill:currentColor}
 .mono img{display:block;width:100%;height:100%;object-fit:contain}
 
-/* ───────── Invitation intro ───────── */
-.intro{position:fixed;inset:0;z-index:100;overflow:hidden;background:var(--bg);display:grid;place-items:center;transition:background-color .9s ease}
+/* ───────── Invitation intro ─────────
+   Stack while the intro is up: table 96 · envelope back 97 · .hero 98 (the card) · envelope front 99 · hint, open, skip 100.
+   .intro must not become a stacking context (no transform, opacity, filter or z-index on it), or .hero can't sit between its layers. */
 .intro.gone{display:none}
-.stage{display:grid;justify-items:center;gap:34px}
-.env{position:relative;width:min(560px,82vw);aspect-ratio:1.42;
-  animation:arrive 1.4s var(--ease) both}
-@keyframes arrive{from{opacity:.0001;transform:translateY(24px) rotate(-1.5deg)}to{opacity:1;transform:none}}
-.env-back{position:absolute;inset:0;background:var(--paper-in)}
-.card{position:absolute;left:5%;right:5%;top:6%;bottom:6%;overflow:hidden;background:#2b1a14 url(../video/hero-royal-poster.jpg) center/cover;
-  transform-origin:50% 0;will-change:transform,opacity;backface-visibility:hidden}
-.card::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(30,12,14,.35),rgba(30,12,14,.15) 40%,rgba(30,12,14,.4))}
-.card-inner{position:absolute;inset:0;z-index:1;display:grid;place-content:center;justify-items:center;gap:10px;color:var(--ivory);text-align:center;transition:opacity .5s}
-.card-inner .mono{width:34px;color:var(--ivory)}
-.card-inner span{font-family:var(--display);font-weight:300;font-size:13px;letter-spacing:.36em}
-/* front pocket: full sheet with a V cut where the flap closes */
-.env-front{position:absolute;inset:0;z-index:3;background:var(--paper);
-  clip-path:polygon(0 0,50% 54%,100% 0,100% 100%,0 100%)}
-.env-front::before{content:"";position:absolute;inset:9px;border:1px solid color-mix(in srgb,var(--marigold) 55%,transparent);
-  clip-path:polygon(0 0,50% 54%,100% 0,100% 100%,0 100%)}
-.env-front svg{position:absolute;inset:0;width:100%;height:100%}
-.flap{position:absolute;left:0;right:0;top:0;height:56%;z-index:4;transform-origin:50% 0;will-change:transform}
-.flap-face,.flap-in{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,50% 100%)}
-.flap-face{background:var(--paper)}
-.flap-face::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(0,0,0,.03))}
-.flap-in{background:var(--paper-in);opacity:0}
-.flap-line{position:absolute;inset:0;width:100%;height:100%}
-.env-front,.env-back,.seal-bot{will-change:transform,opacity}
-/* wax seal: one disc split into two halves; the top half travels with the flap */
-.seal{position:absolute;left:50%;width:clamp(64px,15%,86px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
-  background:radial-gradient(circle at 35% 30%,#8d2f3c,var(--maroon) 55%,#4c121b);
-  box-shadow:inset 0 0 0 3px rgba(0,0,0,.12),inset 0 0 0 6px rgba(255,255,255,.04)}
-.seal .mono{position:absolute;left:50%;top:50%;width:38%;transform:translate(-50%,-50%);color:var(--marigold)}
-.seal-top{top:100%;clip-path:inset(0 0 50% 0)}
-.seal-bot{top:56%;z-index:5;clip-path:inset(50% 0 0 0);transition:transform .5s var(--ease),opacity .5s}
-.seal-btn{position:absolute;left:50%;top:56%;z-index:6;translate:0 0 2px;width:clamp(64px,15%,86px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
-  background:transparent;border:0;cursor:pointer}
-.env{cursor:pointer}.env:hover .seal{filter:brightness(1.12)}
-.intro.open .seal{filter:none}
-.hint{display:grid;justify-items:center;gap:6px;transition:opacity .4s;animation:arrive 1.4s .5s var(--ease) both}
+.i-table{position:fixed;inset:0;z-index:96;background:#E6D8C1 url(../intro/table.webp) center/cover}
+/* drawn at 900px and scaled down, so it stays sharp as the camera moves in. JS sets the transform */
+.env{position:fixed;left:0;top:0;width:900px;height:630px;transform-origin:0 0;will-change:transform;pointer-events:none}
+.env-b{z-index:97}.env-f{z-index:99}
+.env>*{position:absolute}
+.env-shadow{inset:2% 1% -3%;background:#3a1c12;filter:blur(26px);opacity:.42;transform:translateY(22px)}
+.env-back{inset:0;background:url(../intro/back.webp) center/100% 100%}
+.env-pocket{inset:0;background:url(../intro/pocket.webp) center/100% 100%}
+/* one flap, two faces. Each has its own perspective() and no preserve-3d, so neither can slice through the card */
+.flap{left:0;width:100%;height:403px;backface-visibility:hidden;will-change:transform}
+.flap-in{bottom:100%;margin-bottom:-1px;background:url(../intro/liner.webp) center/100% 100%;transform-origin:50% 100%}
+.flap-out{top:0;background:url(../intro/flap.webp) center/100% 100%;transform-origin:50% 0}
+.flap>i{position:absolute;inset:0;background:#2a0f0c;opacity:0}
+.flap-out>i,.flap-cast>i{-webkit-mask:url(../intro/flap.webp) center/100% 100%;mask:url(../intro/flap.webp) center/100% 100%}
+.flap-in>i{-webkit-mask:url(../intro/liner.webp) center/100% 100%;mask:url(../intro/liner.webp) center/100% 100%}
+.flap-cast{inset:0;filter:blur(9px);clip-path:inset(0)}
+.flap-cast>i{position:absolute;left:0;top:0;width:100%;height:403px;background:#4a2a1c;opacity:.3;transform-origin:50% 0}
+.wax{position:absolute;aspect-ratio:1;background:url(../intro/seal.webp) center/100% 100%}
+.flap-out .wax{width:166px;left:367px;top:305px;filter:drop-shadow(0 5px 5px rgba(50,14,14,.42));transition:scale .16s ease-out}
+.intro.press .wax{scale:.965}
+.hint{position:fixed;left:0;right:0;z-index:100;display:grid;justify-items:center;gap:6px;pointer-events:none}
 .hint .label{color:var(--head)}
-.hint small{font-size:11px;letter-spacing:.14em;color:var(--muted)}
-.skip{position:absolute;right:calc(var(--gut) + env(safe-area-inset-right,0px));top:calc(22px + env(safe-area-inset-top,0px));background:none;border:0;cursor:pointer;
-  font:inherit;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);padding:8px 0}
-
-/* opening states */
-.intro.open .seal-bot{transform:translate(-50%,-38%) rotate(-8deg)}
-.intro.open .hint,.intro.open .skip{opacity:0;pointer-events:none}
+.hint small{font-size:14px;color:#5E554D}
+.i-open{position:fixed;inset:0;width:100%;z-index:100;background:none;border:0;cursor:pointer;color:var(--head)}
+.i-open:focus-visible{outline-offset:-12px}
+.skip{position:fixed;z-index:101;right:calc(var(--gut) + env(safe-area-inset-right,0px));top:calc(14px + env(safe-area-inset-top,0px));min-height:44px;background:none;border:0;cursor:pointer;
+  font:inherit;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--head);padding:0}
+/* nothing shows until the artwork has decoded, then it arrives as one piece */
+.intro:not(.ready) .env,.intro:not(.ready) .hint{visibility:hidden}
+/* the film as the card */
+html body:not(.entered) .hero{display:block;z-index:98;visibility:hidden;transform-origin:0 0;pointer-events:none;box-shadow:0 18px 70px rgba(46,14,12,.5)}
+html body.opening:not(.entered) .hero{visibility:visible}
+body:not(.entered) header.nav{opacity:0}
+body:not(.entered) .sheet{box-shadow:0 -24px 60px rgba(20,8,10,0)}
 
 /* ───────── Header ───────── */
 header.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
   padding:calc(24px + env(safe-area-inset-top,0px)) calc(var(--gut) + max(16px,env(safe-area-inset-right,0px))) 24px calc(var(--gut) + max(16px,env(safe-area-inset-left,0px)));
-  color:var(--ivory);transition:background-color .4s,color .4s,padding .4s}
+  color:var(--ivory);transition:background-color .4s,color .4s,padding .4s,opacity 1.2s ease .2s}
 header.nav.solid{background:var(--paper);color:var(--head);padding-block:calc(14px + env(safe-area-inset-top,0px)) 14px;box-shadow:0 1px 0 var(--line)}
 .home-mark{grid-column:2;grid-row:1;display:block}
 .home-mark .mono{width:30px;color:currentColor}
@@ -114,6 +105,7 @@ body.menu-open{overflow:hidden}
 
 /* ───────── Hero film (fixed; the envelope pocket slides over it) ───────── */
 .hero{position:fixed;inset:0;height:100vh;height:100svh;z-index:0;overflow:hidden;background:#1d1411 center/cover;color:var(--ivory)}
+.film{position:absolute;inset:0}
 .hero .slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.6s ease}
 .hero .slide.on{opacity:1}
 /* placeholder slide: a dark plate with its category as a small tag */
@@ -136,9 +128,9 @@ body.entered .cue{opacity:1}
 /* ───────── The envelope pocket (rest of site) ───────── */
 .sheet{position:relative;z-index:1;margin-top:100vh;margin-top:100svh;background:var(--paper);
   margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));
-  padding:clamp(120px,12vw,170px) clamp(16px,5vw,96px) 0;box-shadow:0 -24px 60px rgba(20,8,10,.28)}
+  padding:clamp(120px,12vw,170px) clamp(16px,5vw,96px) 0;box-shadow:0 -24px 60px rgba(20,8,10,.28);transition:box-shadow .9s ease}
 .sheet::before{content:"";position:absolute;inset:12px 12px 0;border:1px solid color-mix(in srgb,var(--marigold) 45%,transparent);border-bottom:0;pointer-events:none}
-.sheet-seal{top:0;width:clamp(110px,11vw,168px);clip-path:inset(50% 0 0 0);z-index:2}
+.sheet-seal{left:50%;top:0;width:clamp(110px,11vw,168px);transform:translate(-50%,-50%);clip-path:inset(50% 0 0 0);z-index:2}
 .sheet-head{display:grid;gap:16px;padding-inline:clamp(0px,14vw,240px) 0;margin-bottom:clamp(40px,5vw,64px)}
 .sheet-head h2{font-weight:300;font-size:clamp(32px,4.2vw,60px);line-height:1.1;letter-spacing:.01em}
 .sheet-head p{font-size:clamp(16px,1.4vw,19px);color:var(--muted);max-width:44ch}

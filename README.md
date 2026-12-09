@@ -12,7 +12,7 @@ The three logo SVGs in `assets/logo/` were traced from the Direction A slides in
 
 | File | What it is | Used for |
 |---|---|---|
-| `assets/logo/unify-monogram.svg` | U‑V monogram with the four-point spark (Direction A), single colour (ink) | Header, wax seals, envelope card, statement ornament, favicon |
+| `assets/logo/unify-monogram.svg` | U‑V monogram with the four-point spark (Direction A), single colour (ink) | Header, statement ornament, favicon (the wax seal has it baked in: `assets/intro/seal.webp`) |
 | `assets/logo/unify-monogram-ivory.svg` | Same monogram in ivory `#FAF5EA` | Fallback if the script can't recolour the monogram |
 | `assets/logo/unify-lockup.svg` | Full lockup: monogram + UNIFY + EVENTS & EXPERIENCES, ink | Footer |
 
@@ -47,6 +47,7 @@ unify-site/
 │   │   ├── hero-coast.mp4        Slide 2: beach with thatched umbrellas · ~6.5 MB
 │   │   ├── hero-ghats.mp4        Slide 3: green mountain ridges · ~7.9 MB
 │   │   └── hero-*-m.mp4, hero-*-poster.jpg   1280px (720p) phone versions (~2–2.6 MB) and first frames
+│   ├── intro/              Opening artwork: table, envelope (back, pocket, flap, liner) and wax seal, ~350 KB in all
 │   └── logo/               Monogram (ink + ivory) and lockup SVGs
 ├── CLAUDE.md               Handoff brief: positioning, rules, section-by-section content
 ├── .gitignore
@@ -58,7 +59,7 @@ unify-site/
 | Token | Value | Role |
 |---|---|---|
 | `--maroon` | `#6E1F2A` | Headings, links, wax seal, call-to-action band |
-| `--marigold` | `#C99A4A` | Monogram on the seal, fine gold borders |
+| `--marigold` | `#C99A4A` | Fine gold borders |
 | `--ivory` | `#FAF5EA` | Text on the film |
 | `--teal` | `#1F5F5B` | Form confirmation text |
 | `--blush` | `#E8B9B0` | Small labels on maroon |
@@ -72,12 +73,12 @@ Type: **Noto Serif Display** for headings, **Noto Serif** for body text (Google 
 ## How the page works
 
 ### 1. The invitation (`#intro`)
-1. The envelope arrives on white. The visitor clicks the seal, anywhere on the envelope, or presses Enter or Space. If nobody does, it opens by itself after 9 seconds. **Skip** goes straight to the site.
-2. `foldFlap()`: the flap folds back over its top edge. It's a flat `scaleY(1 → -1)` with the outside face swapping to the inside face when the flap is edge-on. There is deliberately no 3D here: a 3D flap slices through the card and flickers.
-3. `pull()`: the card rises out of the pocket and keeps going until it fills the screen while the envelope sinks and fades. It is one Web Animation sampled from a single curve (60 keyframes), so it runs off the main thread with no second "pop". The card's top edge travels steadily to the top of the screen, and growth eases in from zero.
-4. The overlay fades, the film is already playing beneath it, and the wordmark starts drifting down.
+1. The envelope arrives on a sunlit table once its artwork has loaded (2.5 s at most). The visitor clicks anywhere, or presses Enter or Space. If nobody does, it opens by itself after 9 seconds. **Skip** goes straight to the site.
+2. The flap swings back with the wax seal on it and shows the maroon lining.
+3. One camera move (`cam()`) follows the card up out of the envelope and in, until the card fills the screen. The card is the hero film itself, so nothing is swapped at the end.
+4. The wordmark starts drifting down.
 
-Timing knobs in `main.js`: `FD` (flap, 820 ms), `D` (pull, 3000 ms), and the `ss(...)` ranges inside `pull()` that control when growth and the envelope fade start.
+Timing knobs in `main.js`: `OPEN` (3.75 s in all), the flap's `io(0, 1.4, t)` in `open()`, and in `cam()` the card's lift `soft(.72, 3.35, t)`, the zoom `io(1.02, 3.7, t)` and the camera's climb `soft(.95, 3.7, t)`. All are start and end times in seconds; keep them overlapping.
 
 **Open the invitation again** in the footer replays it. Visitors with *reduce motion* turned on get a short fade instead.
 
@@ -89,7 +90,7 @@ Timing knobs in `main.js`: `FD` (flap, 820 ms), `D` (pull, 3000 ms), and the `ss
 - The film and the slideshow pause once the pocket fully covers them, to save battery.
 
 ### 3. Envelope pocket (`.sheet`) and invitation card (`.invite`)
-- The pocket starts one screen down and scrolls up over the film. It has a gold hairline border and the broken half of the wax seal on its top edge.
+- The pocket starts one screen down and scrolls up over the film. It has a gold hairline border and the lower half of the wax seal on its top edge.
 - The white card inside rises slightly faster than the pocket for the first screen of scrolling (`--lift`, set in `onScroll()`), so it reads as the invite being pulled out.
 - The header is clear over the film and turns the paper colour once the pocket reaches the top.
 
